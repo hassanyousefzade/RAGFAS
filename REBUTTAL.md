@@ -72,7 +72,7 @@ Message passing helps (18.0 → 13.6); tessellation and an equal-size kNN graph 
 
 **Notation.** Alignment uses source domains only: Eq. 3 sums over the source domains S, D_dom ∈ R^{N×S}; Eq. 5 is averaged over the batch.
 
-**Classifier head.** As implemented (embedding 8, 8 heads → head dimension 1). Strict per-frame inference: 13.07 ± 0.74 HTER (%) [DECIDE whether to publish].
+**Classifier head.** Embedding size 8 with 8 heads gives head dimension 1, as implemented.
 
 ---
 
