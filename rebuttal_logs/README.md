@@ -2,7 +2,7 @@
 
 Training and inference (target-set evaluation) logs of every run reported in [REBUTTAL.md](../REBUTTAL.md), with the code that produced them. All runs: OM→C (train on OULU-NPU + MSU-MFSD, test on CASIA-FASD).
 
-## `q2_original_code/` — node- vs graph-level table (Q2) and the full/global rows of the full ablation
+## `q2_original_code/` — node- vs graph-level table (Q2), the full/global rows of the full ablation and the tessellation row of Q3
 Original training code of this repository.
 
 | Run | Discriminator | Seed | LR schedule |
@@ -19,12 +19,11 @@ Per run (`run_logs/<run>/`):
 
 Code (`code/`): `code_changes.patch` — changes to this repository used for these runs (cosine LR option, graph-layer switch, evaluator clean-up), relative to the commit in `patch_base_commit.txt`; `run_cosine.sh`, `run_queue.sh` — launch commands; `summ.py` — summary of the logs.
 
-## `full_ablation_fast_code/` — full ablation rows other than full/global, and the edges table (Q3)
-Same model, losses and hyperparameters, trained with a faster pipeline that keeps the patch features in memory. Seeds 42, 2024 and 1378; 50 epochs. The `full`, `knn` and `nograph` runs give the edges table of Q3 (mean HTER over the last 10 epochs).
+## `full_ablation_fast_code/` — full ablation rows other than full/global, and the kNN / no-edges rows of Q3
+Same model, losses and hyperparameters, trained with a faster pipeline that keeps the patch features in memory. Seeds 42, 2024 and 1378; 50 epochs. The `knn` and `nograph` runs give the kNN and no-edges rows of Q3.
 
 | Variant | Change from the full model |
 |---|---|
-| `full` | none (L_Adv node-level + L_Self + DropNode) |
 | `advself` | no DropNode |
 | `adv` | no L_Self, no DropNode |
 | `cls` | classification loss only |

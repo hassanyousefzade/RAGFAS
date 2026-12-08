@@ -3,7 +3,7 @@ import csv, glob, os, sys
 import numpy as np
 
 root = sys.argv[1]
-CFG = ['full', 'advself', 'adv', 'cls', 'knn', 'nograph', 'single']
+CFG = ['advself', 'adv', 'cls', 'knn', 'nograph', 'single']
 runs = {}
 for f in glob.glob(os.path.join(root, '**', 'metrics.csv'), recursive=True):
     name = os.path.basename(os.path.dirname(f))
