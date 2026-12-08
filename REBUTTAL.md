@@ -58,7 +58,6 @@ Video-level HTER / AUC (%), mean ± std over three seeds, 50 epochs. Reported ch
 | cls | classification loss only | 11.85±5.24 / 93.99±4.05 |
 | knn | spatial kNN graph (k = 9, same number of edges) instead of FaceMesh tessellation | 8.48±1.70 / 96.39±0.71 |
 | nograph | no edges (PatchNet-style) | 13.89±0.68 / 92.63±0.22 |
-| single | classifier trained strictly single-frame | 9.26±1.64 / 95.73±1.43 |
 
 † Same runs as the node/graph-level table above.
 
