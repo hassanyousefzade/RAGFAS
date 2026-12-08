@@ -65,15 +65,17 @@ Video-level HTER / AUC (%), mean ± std over three seeds, 50 epochs. Reported ch
 ---
 
 ## Q3
-**Effect of the graph** (same features, head and training; only the edge set changes).
+**Effect of the graph** (same features, head and training; only the edge set changes). Video-level HTER / AUC (%), mean ± std over three seeds; reported checkpoint: max AUC − HTER on the target (as in Q1).
 
-| Edges | #edges | HTER (%) |
+| Edges | #edges | HTER / AUC (%) |
 |---|---|---|
-| None (PatchNet-style aggregation, same D121-LowFE features) | 0 | 18.0 ± 2.3 |
-| Spatial kNN (k = 9) | 5112 | 15.7 ± 3.7 |
-| **FaceMesh tessellation (ours)** | 5112 | **13.6 ± 3.1** |
+| None (PatchNet-style aggregation, same D121-LowFE features) | 0 | 13.89 ± 0.68 / 92.63 ± 0.22 |
+| Spatial kNN (k = 9) | 5192 | 8.48 ± 1.70 / 96.39 ± 0.71 |
+| **FaceMesh tessellation (ours)**† | 5112 | **4.85 ± 0.64 / 98.46 ± 0.18** |
 
-Message passing helps (18.0 → 13.6); tessellation and an equal-size kNN graph are close.
+† Same runs as the full (node-level) model in Q2.
+
+Message passing helps (HTER 13.89 → 4.85, AUC 92.63 → 98.46); tessellation is better than a kNN graph of similar size.
 
 ---
 
