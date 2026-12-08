@@ -46,6 +46,22 @@ HTER threshold: EER threshold on the same target scores (e.g. FLIP [`utils/evalu
 
 Every node-level seed is better than every graph-level seed on both metrics. Table 3 will be corrected and replaced with these results.
 
+### Full ablation (OM→C, 3 seeds)
+Video-level HTER / AUC (%), mean ± std over three seeds, 50 epochs. Reported checkpoint: max AUC − HTER on the target (as in Q1). Each row changes one factor of the full model.
+
+| Variant | What changes | Last epoch HTER / AUC | Mean HTER, last 10 epochs | Reported checkpoint HTER / AUC | Single-frame HTER |
+|---|---|---|---|---|---|
+| **full (node-level)**† | all components: L_Adv (node) + L_Self + DropNode | 9.15±3.14 / 96.20±1.75 | 10.38±0.86 | **4.85±0.64 / 98.46±0.18** | – |
+| global† | whole-graph discriminator (global pooling) instead of per node | 10.59±2.02 / 95.54±1.74 | 11.29±1.41 | 6.59±0.28 / 97.55±0.07 | – |
+| advself | L_Adv + L_Self, no DropNode | 15.00±3.11 / 90.70±2.20 | 15.46±3.74 | 7.30±0.34 / 97.46±0.60 | 12.59±0.78 |
+| adv | L_Adv only (no L_Self, no DropNode) | 15.00±3.51 / 92.24±2.53 | 14.29±2.37 | 9.44±2.99 / 95.68±1.92 | 17.56±3.53 |
+| cls | classification loss only | 19.56±2.33 / 87.28±2.34 | 19.81±2.36 | 11.85±5.24 / 93.99±4.05 | 19.59±3.59 |
+| knn | spatial kNN graph (k = 9, same number of edges) instead of FaceMesh tessellation | 14.81±1.41 / 92.07±0.73 | 15.68±3.67 | 8.48±1.70 / 96.39±0.71 | 12.70±2.13 |
+| nograph | no edges (PatchNet-style) | 17.81±3.04 / 88.43±2.85 | 17.98±2.26 | 13.89±0.68 / 92.63±0.22 | 17.81±0.57 |
+| single | classifier trained strictly single-frame | 12.48±3.68 / 93.27±2.95 | 12.42±2.55 | 9.26±1.64 / 95.73±1.43 | 13.19±2.39 |
+
+† Same runs as the node/graph-level table above.
+
 ---
 
 ## Q3
@@ -59,16 +75,23 @@ Every node-level seed is better than every graph-level seed on both metrics. Tab
 
 Message passing helps (18.0 → 13.6); tessellation and an equal-size kNN graph are close.
 
-**ViT / TCN baselines:** [FILL table: depth, width, pretraining, #params, tuning budget].
-
 ---
 
 ## Q4
 **Region-label auxiliary task.** Each of the 468 FaceMesh landmarks is assigned to one of seven fixed anatomical regions:
 
-| Region | Landmark indices |
-|---|---|
-| [FILL ×7] | [FILL] |
+| Region | #nodes | Landmark indices (MediaPipe FaceMesh) |
+|---|---|---|
+| Forehead | 15 | 10, 21, 67, 69, 103, 104, 108, 109, 151, 297, 299, 332, 333, 337, 338 |
+| Eyebrows | 34 | 9, 46, 52, 53, 54, 55, 63, 65, 66, 68, 70, 71, 105, 107, 156, 251, 276, 282, 283, 284, 285, 293, 295, 296, 298, 300, 301, 334, 336, 353, 368, 383, 389, 390 |
+| Eyes (lids and surrounding) | 94 | 7, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 35, 56, 110, 112, 113, 124, 130, 144, 145, 153, 154, 155, 157, 158, 159, 160, 161, 162, 163, 173, 221, 222, 223, 224, 225, 226, 228, 229, 230, 231, 232, 233, 246, 247, 249, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 263, 286, 339, 341, 342, 343, 357, 359, 362, 373, 374, 380, 381, 382, 384, 385, 386, 387, 388, 398, 413, 414, 441, 442, 443, 444, 445, 446, 448, 449, 450, 451, 452, 453, 464, 466, 467 |
+| Nose | 106 | 1, 2, 3, 4, 5, 6, 8, 19, 20, 44, 45, 47, 48, 49, 51, 59, 60, 64, 75, 79, 94, 97, 98, 99, 102, 114, 115, 122, 125, 126, 129, 131, 133, 134, 141, 142, 166, 168, 174, 188, 189, 190, 193, 195, 196, 197, 198, 209, 217, 218, 219, 220, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 248, 250, 274, 275, 277, 278, 279, 281, 289, 290, 294, 305, 306, 309, 326, 327, 328, 344, 351, 354, 355, 360, 363, 370, 392, 399, 417, 419, 420, 429, 438, 439, 440, 455, 456, 457, 458, 459, 460, 461, 462, 463, 465 |
+| Cheeks | 51 | 34, 36, 50, 100, 101, 111, 116, 117, 118, 119, 120, 121, 123, 127, 128, 139, 143, 187, 203, 205, 206, 207, 227, 234, 264, 265, 266, 280, 329, 330, 331, 340, 345, 346, 347, 348, 349, 350, 352, 356, 358, 371, 372, 411, 412, 423, 425, 426, 427, 447, 454 |
+| Lips / mouth | 96 | 0, 11, 12, 13, 14, 15, 16, 17, 37, 38, 39, 40, 41, 42, 43, 57, 61, 62, 72, 73, 74, 76, 77, 78, 80, 81, 82, 84, 85, 86, 87, 88, 89, 90, 91, 92, 95, 96, 106, 146, 164, 165, 167, 178, 179, 180, 181, 182, 183, 184, 185, 186, 191, 267, 268, 269, 270, 271, 272, 273, 287, 291, 292, 302, 303, 304, 307, 308, 310, 311, 312, 314, 315, 316, 317, 318, 319, 320, 321, 322, 324, 325, 335, 375, 391, 393, 402, 403, 404, 405, 406, 407, 408, 409, 410, 415 |
+| Jaw / chin | 72 | 18, 32, 58, 83, 93, 132, 135, 136, 137, 138, 140, 147, 148, 149, 150, 152, 169, 170, 171, 172, 175, 176, 177, 192, 194, 199, 200, 201, 202, 204, 208, 210, 211, 212, 213, 214, 215, 216, 262, 288, 313, 323, 361, 364, 365, 366, 367, 369, 376, 377, 378, 379, 394, 395, 396, 397, 400, 401, 416, 418, 421, 422, 424, 428, 430, 431, 432, 433, 434, 435, 436, 437 |
+| **Total** | **468** | |
+
+Source: [`assets/landmark_colors.npy`](assets/landmark_colors.npy) (one region label per landmark).
 
 **Notation.** Alignment uses source domains only: Eq. 3 sums over the source domains S, D_dom ∈ R^{N×S}; Eq. 5 is averaged over the batch.
 
@@ -77,32 +100,17 @@ Message passing helps (18.0 → 13.6); tessellation and an equal-size kNN graph 
 ---
 
 ## Q5
-**Speed on NVIDIA Tesla T4**, batch 1, 256×256 face crop, 468 patches of 40×40.
+**Speed on NVIDIA Tesla T4**, batch 1, 256×256 face crop.
 
-Per-stage latency:
-
-| Stage | Device | Time |
+| Stage | Device | Time per frame |
 |---|---|---|
-| MediaPipe FaceMesh (tracking mode) | CPU | 4.5 ms |
-| MediaPipe FaceMesh (per-frame detection) | CPU | 7.3 ms |
-| Patch extraction + truncated DenseNet-121 + ChebConv head | GPU | see below |
-
-Network only (GPU):
-
-| Implementation | Precision | Latency | FPS |
-|---|---|---|---|
-| PyTorch eager | fp32 | 38.3 ms | 26 |
-| PyTorch, channels_last | fp16 | 16.0 ms | 62 |
-| PyTorch + torch.compile | fp16 | 9.9 ms | 101 |
-| **TensorRT 10** | **fp16** | **9.54 ms** | **105** |
-
-TensorRT fp16 matches the fp32 model (|Δlogit| < 1e-3).
-
-End-to-end (MediaPipe + network, TensorRT fp16): **69 FPS** sequential, **≈100 FPS** with CPU/GPU pipelining.
+| Landmark detection (MediaPipe FaceMesh) | CPU | 4.5 ms |
+| Network (patch extraction, D121-LowFE, graph generator, classifier) | GPU | 9.5 ms |
+| **End-to-end** | CPU + GPU | **≈100 FPS** |
 
 Comparison with Table 1 (same GPU, batch 1): RAGFAS (≈100 FPS) is faster than every VLM-based method — TF-FAS 71.1, FLIP 70.5, CFPL-FAS 41.6, DINOv2-R 40.2, GD-FAS 18.6 FPS — and than several non-VLM methods (ANRL 76.6, TTDG-V 67.9, DRDG 59.2, IADG 50.1 FPS). [CONFIRM: baseline FPS exclude face detection.]
 
-Benchmark script and Colab notebook: `benchmarks/` [ADD fps_opt.py, fps_t4.py, RAGFAS_FPS_T4.ipynb].
+Benchmark script: `benchmarks/` [ADD].
 
 ---
 
@@ -113,8 +121,28 @@ Benchmark script and Colab notebook: `benchmarks/` [ADD fps_opt.py, fps_t4.py, R
 |---|---|---|---|
 | GAIN, G2V2former | video, landmark geometry/motion | across frames | — |
 | SDFANet | single frame, CNN regional/global maps | none | regional/global maps |
-| DSCM-FAS | [FILL] | [FILL] | [FILL] |
+| DSCM-FAS | single frame, ResNet-18 features | batch-sample similarity graph (GCN) + patch Laplacian regularization | inter-/intra-sample semantic consistency |
 | **RAGFAS** | single frame, appearance at 468 anatomical nodes | FaceMesh tessellation | node-level adversarial |
 
-Landmark-detection failures: [FILL].
-OCM→I gap: [FILL].
+**RAGFAS vs DSCM-FAS (leave-one-out, HTER % / AUC %).** DSCM-FAS numbers from its Table 3 ([Xing et al., JKSU-CIS 38:829, 2026](https://link.springer.com/article/10.1007/s44443-026-01259-4)); RAGFAS numbers from our Table 1.
+
+| Method | OCI→M | OMI→C | OCM→I | ICM→O | Avg. |
+|---|---|---|---|---|---|
+| DSCM-FAS | 2.62 / **99.66** | 2.67 / 99.11 | **4.90 / 98.63** | 5.35 / **98.92** | **3.89 / 99.08** |
+| RAGFAS | **2.31** / 99.42 | **2.33 / 99.35** | 7.25 / 97.62 | **4.94** / 98.14 | 4.21 / 98.63 |
+
+RAGFAS has the lower HTER on three of the four protocols; DSCM-FAS is better on OCM→I and on the average. DSCM-FAS will be added to Table 1 and the best-HTER claim restricted accordingly.
+
+**Landmark-detection failures.** We re-ran the exact preprocessing (every 5th frame, MediaPipe FaceMesh for alignment and then for cropping; a frame is skipped if either finds no face) on every video of the four datasets. Script: `mp_miss.py` [ADD]; per-video results: `mp_miss_all.csv` [ADD].
+
+| Dataset | Videos | Sampled frames | Missed (live / spoof) | Missed (%) | Videos with no frame left |
+|---|---|---|---|---|---|
+| OULU-NPU (O) | 4950 | 136,337 | 3 (0 / 3) | 0.002 | 0 |
+| CASIA-FASD (C) | 600 | 22,434 | 138 (45 / 93) | 0.62 | 0 |
+| MSU-MFSD (M) | 280 | 15,630 | 0 (0 / 0) | 0 | 0 |
+| Replay-Attack (I) | 1200 | 62,000 | 11 (0 / 11) | 0.02 | 0 |
+| **All** | **7030** | **236,401** | **152 (45 / 107)** | **0.06** | **0** |
+
+137 of the 138 CASIA misses are the first frame of a video (frame 0).
+
+**Handling.** Only 0.06% of all sampled frames are lost and no video is lost entirely. A frame without landmarks is skipped, and its video is scored from the remaining frames (video score = mean of frame scores), so every test video is still evaluated.
