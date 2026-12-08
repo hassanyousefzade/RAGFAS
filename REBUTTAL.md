@@ -41,9 +41,9 @@ We additionally computed the mean and variance of target-test AUC across the fin
 | OCM→I | 96.89 | 0.0075 | 97.62 |
 | ICM→O | 97.47 | 0.0032 | 98.14 |
 | **Four-protocol mean** | **97.77** | — | **98.63** |
-
-Averaging AUC over the final 10 epochs gave a four-protocol mean of 97.77%, 0.86 percentage points below the 98.63% reported in Table 1. These averages cannot be compared directly with results from prior methods that used target-domain performance to select the reported checkpoint.
 ---
+Averaging AUC over the final 10 epochs gave a four-protocol mean of 97.77%, 0.86 percentage points below the 98.63% reported in Table 1. These averages cannot be compared directly with results from prior methods that used target-domain performance to select the reported checkpoint.
+
 
 ## Q2
 **Node-level vs. graph-level (global) domain discriminator.** Rows 1–4 of Table 3 in the submission came from an earlier, unpublished version of this work that used graph-level (global) adversarial learning. The current method uses node-level discrimination. Below, both are trained with the same code, data, backbone, losses and hyperparameters; only the discriminator differs. Protocol OM→C, three random seeds, first 50 epochs (seeds 42/2024: cosine LR; seed 1378: constant LR — node and graph-level always share the same schedule).
