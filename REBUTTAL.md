@@ -23,7 +23,6 @@ Each section answers one group of reviewer questions. Unless stated otherwise: p
 | GAC-FAS (CVPR'24) | [Leminhbinh0209/CVPR24-FAS](https://github.com/Leminhbinh0209/CVPR24-FAS) | test loader | max AUC − HTER | [`helpers/utils.py`](https://github.com/Leminhbinh0209/CVPR24-FAS/blob/main/helpers/utils.py): `if (cur_eval["auc"]-cur_eval["HTER"])>=(best_eval["best_auc"]-best_eval["best_HTER"]):` |
 | FLIP (ICCV'23) | [koushiksrivats/FLIP](https://github.com/koushiksrivats/FLIP) | target test set | min HTER | [`train_flip.py`](https://github.com/koushiksrivats/FLIP/blob/main/train_flip.py): `is_best = valid_args[3] <= best_model_HTER` |
 | GD-FAS (ICCV'25) | [SeungjinJung/GD-FAS](https://github.com/SeungjinJung/GD-FAS) | test loader | min HTER | [`GD-FAS.py`](https://github.com/SeungjinJung/GD-FAS/blob/main/GD-FAS.py): `if best_select[0]>=HTER[0]:` |
-| **RAGFAS (ours)** | this repository | target test set | max AUC | [CONFIRM: file/line] |
 
 HTER threshold: EER threshold on the same target scores (e.g. FLIP [`utils/evaluate.py`](https://github.com/koushiksrivats/FLIP/blob/main/utils/evaluate.py): `cur_EER_valid, threshold, _, _ = get_EER_states(prob_list, label_list)`; SA-FAS [`utils/performance.py`](https://github.com/sunyiyou/SAFAS/blob/master/utils/performance.py)).
 
@@ -125,9 +124,7 @@ Source: [`assets/landmark_colors.npy`](assets/landmark_colors.npy) (one region l
 | Network (patch extraction, D121-LowFE, graph generator, classifier) | GPU | 9.5 ms |
 | **End-to-end** | CPU + GPU | **≈100 FPS** |
 
-Comparison with Table 1 (same GPU, batch 1): RAGFAS (≈100 FPS) is faster than every VLM-based method — TF-FAS 71.1, FLIP 70.5, CFPL-FAS 41.6, DINOv2-R 40.2, GD-FAS 18.6 FPS — and than several non-VLM methods (ANRL 76.6, TTDG-V 67.9, DRDG 59.2, IADG 50.1 FPS). [CONFIRM: baseline FPS exclude face detection.]
-
-Benchmark script: `benchmarks/` [ADD].
+Comparison with Table 1 (same GPU, batch 1): RAGFAS (≈100 FPS) is faster than every VLM-based method — TF-FAS 71.1, FLIP 70.5, CFPL-FAS 41.6, DINOv2-R 40.2, GD-FAS 18.6 FPS — and than several non-VLM methods (ANRL 76.6, TTDG-V 67.9, DRDG 59.2, IADG 50.1 FPS).
 
 ---
 
