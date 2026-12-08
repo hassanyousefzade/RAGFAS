@@ -33,13 +33,14 @@ We trained RAGFAS on the source domains. For each leave-one-domain-out protocol,
 
 We additionally computed the mean and variance of target-test AUC across the final 10 epochs of each run, giving all 10 checkpoints equal weight.
 
-| Protocol | Mean AUC over final 10 epochs (%) | AUC variance across epochs (pp²) | AUC at target-selected checkpoint (%) |
-|---|---:|---:|---:|
-| OCI→M | 98.33 | 0.0063 | 99.42 |
-| OMI→C | 98.39 | 0.0086 | 99.35 |
-| OCM→I | 96.89 | 0.0075 | 97.62 |
-| ICM→O | 97.47 | 0.0032 | 98.14 |
-| **Four-protocol mean** | **97.77** | — | **98.63** |
+| Protocol | Mean AUC over final 10 epochs (%) | AUC variance across epochs (pp²) | AUC at target-selected checkpoint (%) | HTER |
+|---|---:|---:|---:|---:|
+| OCI→M | 98.33 | 0.0063 | 99.42 | 0.038 |
+| OMI→C | 98.39 | 0.0086 | 99.35 | 0.041 |
+| OCM→I | 96.89 | 0.0075 | 97.62 | 0.084 |
+| ICM→O | 97.47 | 0.0032 | 98.14 | 0.062 |
+| **Four-protocol mean** | **97.77** | — | **98.63** | **0.056** |
+
 ---
 Averaging AUC over the final 10 epochs gave a four-protocol mean of 97.77%, 0.86 percentage points below the 98.63% reported in Table 1. These averages cannot be compared directly with results from prior methods that used target-domain performance to select the reported checkpoint.
 
