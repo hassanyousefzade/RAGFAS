@@ -45,7 +45,7 @@ Averaging AUC over the final 10 epochs gave a four-protocol mean of 97.77%, 0.86
 
 
 ## Q2
-**Node-level vs. graph-level (global) domain discriminator.** Rows 1–4 of Table 3 in the submission came from an earlier, unpublished version of this work that used graph-level (global) adversarial learning. The current method uses node-level discrimination. Below, both are trained with the same code, data, backbone, losses and hyperparameters; only the discriminator differs. Protocol OM→C, three random seeds, first 50 epochs (seeds 42/2024: cosine LR; seed 1378: constant LR — node and graph-level always share the same schedule).
+**Node-level vs. graph-level (global) domain discriminator.** Rows 1–4 of Table 3 in the submission came from an earlier, unpublished version of this work that used graph-level (global) adversarial learning. The current method uses node-level discrimination. Below, both are trained with the same code, data, backbone, losses and hyperparameters; only the discriminator differs. Protocol OM→C, three random seeds, first 50 epochs (seeds 42/2024/1378).
 
 | Discriminator | Seed 42 | Seed 2024 | Seed 1378 | **Mean ± std** |
 |---|---|---|---|---|
