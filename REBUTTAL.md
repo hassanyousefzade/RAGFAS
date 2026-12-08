@@ -46,8 +46,8 @@ HTER threshold: EER threshold on the same target scores (e.g. FLIP [`utils/evalu
 
 Every node-level seed is better than every graph-level seed on both metrics. Table 3 will be corrected and replaced with these results.
 
-### Full ablation (OM→C, 3 seeds)
-Video-level HTER / AUC (%), mean ± std over three seeds, 50 epochs. Reported checkpoint: max AUC − HTER on the target (as in Q1). Each row changes one factor of the full model.
+### Full ablation
+OM→C, three seeds. Video-level HTER / AUC (%), mean ± std over three seeds, 50 epochs. Reported checkpoint: max AUC − HTER on the target (as in Q1). Each row changes one factor of the full model.
 
 | Variant | What changes | Last epoch HTER / AUC | Mean HTER, last 10 epochs | Reported checkpoint HTER / AUC | Single-frame HTER |
 |---|---|---|---|---|---|
