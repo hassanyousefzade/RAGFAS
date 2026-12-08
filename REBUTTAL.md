@@ -49,16 +49,16 @@ Every node-level seed is better than every graph-level seed on both metrics. Tab
 ### Full ablation (OM→C, 3 seeds)
 Video-level HTER / AUC (%), mean ± std over three seeds, 50 epochs. Reported checkpoint: max AUC − HTER on the target (as in Q1). Each row changes one factor of the full model.
 
-| Variant | What changes | Last epoch HTER / AUC | Mean HTER, last 10 epochs | Reported checkpoint HTER / AUC | Single-frame HTER |
-|---|---|---|---|---|---|
-| **full (node-level)**† | all components: L_Adv (node) + L_Self + DropNode | 9.15±3.14 / 96.20±1.75 | 10.38±0.86 | **4.85±0.64 / 98.46±0.18** | – |
-| global† | whole-graph discriminator (global pooling) instead of per node | 10.59±2.02 / 95.54±1.74 | 11.29±1.41 | 6.59±0.28 / 97.55±0.07 | – |
-| advself | L_Adv + L_Self, no DropNode | 15.00±3.11 / 90.70±2.20 | 15.46±3.74 | 7.30±0.34 / 97.46±0.60 | 12.59±0.78 |
-| adv | L_Adv only (no L_Self, no DropNode) | 15.00±3.51 / 92.24±2.53 | 14.29±2.37 | 9.44±2.99 / 95.68±1.92 | 17.56±3.53 |
-| cls | classification loss only | 19.56±2.33 / 87.28±2.34 | 19.81±2.36 | 11.85±5.24 / 93.99±4.05 | 19.59±3.59 |
-| knn | spatial kNN graph (k = 9, same number of edges) instead of FaceMesh tessellation | 14.81±1.41 / 92.07±0.73 | 15.68±3.67 | 8.48±1.70 / 96.39±0.71 | 12.70±2.13 |
-| nograph | no edges (PatchNet-style) | 17.81±3.04 / 88.43±2.85 | 17.98±2.26 | 13.89±0.68 / 92.63±0.22 | 17.81±0.57 |
-| single | classifier trained strictly single-frame | 12.48±3.68 / 93.27±2.95 | 12.42±2.55 | 9.26±1.64 / 95.73±1.43 | 13.19±2.39 |
+| Variant | What changes | Reported checkpoint HTER / AUC |
+|---|---|---|
+| **full (node-level)**† | all components: L_Adv (node) + L_Self + DropNode | **4.85±0.64 / 98.46±0.18** |
+| global† | whole-graph discriminator (global pooling) instead of per node | 6.59±0.28 / 97.55±0.07 |
+| advself | L_Adv + L_Self, no DropNode | 7.30±0.34 / 97.46±0.60 |
+| adv | L_Adv only (no L_Self, no DropNode) | 9.44±2.99 / 95.68±1.92 |
+| cls | classification loss only | 11.85±5.24 / 93.99±4.05 |
+| knn | spatial kNN graph (k = 9, same number of edges) instead of FaceMesh tessellation | 8.48±1.70 / 96.39±0.71 |
+| nograph | no edges (PatchNet-style) | 13.89±0.68 / 92.63±0.22 |
+| single | classifier trained strictly single-frame | 9.26±1.64 / 95.73±1.43 |
 
 † Same runs as the node/graph-level table above.
 
