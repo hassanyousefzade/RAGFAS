@@ -1,0 +1,3 @@
+2026-12-05 20:37:20 launch: --run full_s1378:1378:mesh: --run global_s1378:1378:mesh:model.discriminator.pooling=global_mlp --run advself_s1378:1378:mesh:model.dropnode.enable_prob=0 --run adv_s1378:1378:mesh:train.w_self=0,model.dropnode.enable_prob=0
+GPU NVIDIA H100 NVL MIG 3g.47gb free 42 GiB; data 49 GiB -> RAM
+2026-12-05 20:39:20 launched

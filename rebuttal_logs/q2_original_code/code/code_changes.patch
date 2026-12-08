@@ -1,0 +1,105 @@
+diff --git a/ragfas/config.py b/ragfas/config.py
+index 6a5e011..166b5cc 100644
+--- a/ragfas/config.py
++++ b/ragfas/config.py
+@@ -73,6 +73,8 @@ class TrainConfig:
+     lr: float = 1.0e-4
+     lr_step: int = 500
+     lr_gamma: float = 0.5
++    lr_schedule: str = "step"          # step (StepLR, as in the paper) | cosine
++    lr_min_ratio: float = 0.01          # cosine: final lr = lr * lr_min_ratio
+     w_cls: float = 1.0
+     w_adv: float = 1.0
+     w_self: float = 1.0
+diff --git a/ragfas/engine/evaluator.py b/ragfas/engine/evaluator.py
+index ba740cf..4a049ad 100644
+--- a/ragfas/engine/evaluator.py
++++ b/ragfas/engine/evaluator.py
+@@ -12,6 +12,7 @@ from __future__ import annotations
+ 
+ import logging
+ import os
++import shutil
+ import tempfile
+ from typing import Dict
+ 
+@@ -81,6 +82,8 @@ class Evaluator:
+ 
+         m = performances_val(frame_file)
+         p = performances_val(person_file)
++        if not self.save_scores:
++            shutil.rmtree(score_dir, ignore_errors=True)
+         self.logger.info("[EPOCH %d][%s][Frame ] ACC=%.4f HTER=%.4f AUC=%.4f ERR=%.4f TPR=%.4f",
+                          epoch + 1, tag, m[0], m[3], m[4], m[5], m[6])
+         self.logger.info("[EPOCH %d][%s][Person] ACC=%.4f HTER=%.4f AUC=%.4f ERR=%.4f TPR=%.4f",
+diff --git a/ragfas/models/generator.py b/ragfas/models/generator.py
+index 5a1d83d..e0eabee 100644
+--- a/ragfas/models/generator.py
++++ b/ragfas/models/generator.py
+@@ -21,7 +21,21 @@ from typing import Dict
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
+-from torch_geometric.nn import ChebConv
++import os
++from torch_geometric.nn import ChebConv, SAGEConv, SSGConv, GATv2Conv
++
++_CONV_TYPE = os.environ.get('RAGFAS_CONV', 'cheb').lower()
++
++def _Conv(in_c, out_c, k=2):
++    if _CONV_TYPE == 'cheb':
++        return ChebConv(in_c, out_c, k)
++    if _CONV_TYPE == 'sage':
++        return SAGEConv(in_c, out_c)
++    if _CONV_TYPE == 'ssg':
++        return SSGConv(in_c, out_c, alpha=0.3, K=2)
++    if _CONV_TYPE == 'gatv2':
++        return GATv2Conv(in_c, out_c, heads=1)
++    raise ValueError(f'unknown RAGFAS_CONV={_CONV_TYPE}')
+ from torch_geometric.nn import global_mean_pool
+ from torch_geometric.nn.norm import BatchNorm
+ 
+@@ -51,14 +65,14 @@ class GraphFeatureGenerator(nn.Module):
+         super().__init__()
+         torch.manual_seed(12345)  # deterministic init, as in the original code
+ 
+-        self.conv1 = ChebConv(in_channels, hidden_channels, cheb_order)
+-        self.conv2 = ChebConv(hidden_channels, hidden_channels, 2)
+-        self.conv3 = ChebConv(hidden_channels, hidden_channels, 2)
+-        self.conv4 = ChebConv(hidden_channels, hidden_channels, 2)
+-        self.conv5 = ChebConv(hidden_channels * 2, hidden_channels, 2)  # 2x from the skip concat
+-        self.conv6 = ChebConv(hidden_channels, hidden_channels, 2)
+-        self.conv7 = ChebConv(hidden_channels, hidden_channels, 2)
+-        self.conv8 = ChebConv(hidden_channels, hidden_channels, 2)
++        self.conv1 = _Conv(in_channels, hidden_channels, cheb_order)
++        self.conv2 = _Conv(hidden_channels, hidden_channels, 2)
++        self.conv3 = _Conv(hidden_channels, hidden_channels, 2)
++        self.conv4 = _Conv(hidden_channels, hidden_channels, 2)
++        self.conv5 = _Conv(hidden_channels * 2, hidden_channels, 2)  # 2x from the skip concat
++        self.conv6 = _Conv(hidden_channels, hidden_channels, 2)
++        self.conv7 = _Conv(hidden_channels, hidden_channels, 2)
++        self.conv8 = _Conv(hidden_channels, hidden_channels, 2)
+ 
+         self.drop_1 = RandomNodeDropout(dropnode.prob)
+         self.drop_2 = RandomNodeDropout(dropnode.prob)
+diff --git a/train.py b/train.py
+index 2da50c2..7f3b44d 100644
+--- a/train.py
++++ b/train.py
+@@ -143,8 +143,14 @@ def main() -> None:
+     logger.info("model:\n%s", model)
+ 
+     optimizer = torch.optim.Adam(model.parameters(), lr=cfg.train.lr)
+-    scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=cfg.train.lr_step,
+-                                                gamma=cfg.train.lr_gamma)
++    if cfg.train.lr_schedule == "cosine":
++        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
++            optimizer, T_max=cfg.train.epochs, eta_min=cfg.train.lr * cfg.train.lr_min_ratio)
++    elif cfg.train.lr_schedule == "step":
++        scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=cfg.train.lr_step,
++                                                    gamma=cfg.train.lr_gamma)
++    else:
++        raise ValueError(f"unknown lr_schedule: {cfg.train.lr_schedule}")
+     criterion = RAGFASCriterion(
+         LossWeights(cls=cfg.train.w_cls, adv=cfg.train.w_adv,
+                     self_supervised=cfg.train.w_self),

@@ -1,0 +1,7 @@
+2026-12-05 16:59:48 launch: --run full_s42:42:mesh: --run global_s42:42:mesh:model.discriminator.pooling=global_mlp --run advself_s42:42:mesh:model.dropnode.enable_prob=0 --run adv_s42:42:mesh:train.w_self=0,model.dropnode.enable_prob=0 --run cls_s42:42:mesh:train.w_adv=0,train.w_self=0,model.dropnode.enable_prob=0 --run knn_s42:42:knn: --run nograph_s42:42:none: --run single_s42:42:mesh:single=1 --run full_s2024:2024:mesh: --run global_s2024:2024:mesh:model.discriminator.pooling=global_mlp --run advself_s2024:2024:mesh:model.dropnode.enable_prob=0 --run adv_s2024:2024:mesh:train.w_self=0,model.dropnode.enable_prob=0 --run cls_s2024:2024:mesh:train.w_adv=0,train.w_self=0,model.dropnode.enable_prob=0 --run knn_s2024:2024:knn: --run nograph_s2024:2024:none: --run single_s2024:2024:mesh:single=1
+  cls_s42: resumed after epoch 47
+  knn_s42: resumed after epoch 47
+  nograph_s42: resumed after epoch 47
+  single_s42: resumed after epoch 47
+16 runs: full_s42(ep 47), global_s42(ep 47), advself_s42(ep 47), adv_s42(ep 47), cls_s42(ep 47), knn_s42(ep 47), nograph_s42(ep 47), single_s42(ep 47), full_s2024(ep 0), global_s2024(ep 0), advself_s2024(ep 0), adv_s2024(ep 0), cls_s2024(ep 0), knn_s2024(ep 0), nograph_s2024(ep 0), single_s2024(ep 0)
+2026-12-05 17:01:48 launched

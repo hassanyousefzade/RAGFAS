@@ -1,6 +1,6 @@
 # RAGFAS — Supplementary results for the ICASSP 2027 rebuttal (paper #14391)
 
-Each section answers one group of reviewer questions. Unless stated otherwise: protocol OM→C, 3 seeds (mean ± std), same code, data and hyperparameters as the paper; only the listed factor changes. Raw run logs: `rebuttal_logs/` [ADD]; configs: [`configs/`](configs/).
+Each section answers one group of reviewer questions. Unless stated otherwise: protocol OM→C, 3 seeds (mean ± std), same code, data and hyperparameters as the paper; only the listed factor changes. Training and inference logs of all runs, with their code: [`rebuttal_logs/`](rebuttal_logs/); configs: [`configs/`](configs/).
 
 | | Question (reviewers) |
 |---|---|
@@ -133,7 +133,7 @@ Benchmark script: `benchmarks/` [ADD].
 
 RAGFAS has the lower HTER on three of the four protocols; DSCM-FAS is better on OCM→I and on the average. DSCM-FAS will be added to Table 1 and the best-HTER claim restricted accordingly.
 
-**Landmark-detection failures.** We re-ran the exact preprocessing (every 5th frame, MediaPipe FaceMesh for alignment and then for cropping; a frame is skipped if either finds no face) on every video of the four datasets. Script: `mp_miss.py` [ADD]; per-video results: `mp_miss_all.csv` [ADD].
+**Landmark-detection failures.** We re-ran the exact preprocessing (every 5th frame, MediaPipe FaceMesh for alignment and then for cropping; a frame is skipped if either finds no face) on every video of the four datasets. Script: [`mp_miss.py`](rebuttal_logs/mediapipe_failures/mp_miss.py); per-video results: [`mp_miss_all.csv`](rebuttal_logs/mediapipe_failures/mp_miss_all.csv).
 
 | Dataset | Videos | Sampled frames | Missed (live / spoof) | Missed (%) | Videos with no frame left |
 |---|---|---|---|---|---|

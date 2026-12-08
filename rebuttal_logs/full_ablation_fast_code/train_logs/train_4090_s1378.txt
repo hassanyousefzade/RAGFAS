@@ -1,0 +1,462 @@
+/home/sgai/ragfas_rb/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+GPU NVIDIA GeForce RTX 4090 free 23 GiB; data 49 GiB -> RAM
+  train_O_M: 151883 frames -> page cache (shared) (45.5 GB, 0s)
+  test_C: 22296 frames -> GPU (6.7 GB, 4s)
+knn graph: k=9, 5192 directed edges (mesh 5112)
+/home/sgai/ragfas_rb/drive/colab_code/ragfas_repo/ragfas/models/classifier.py:29: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  self.encoder = TransformerEncoder(encoder_layer, num_layers=num_layers)
+/home/sgai/ragfas_rb/drive/colab_code/ragfas_repo/ragfas/models/region_head.py:43: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  self.encoder = TransformerEncoder(encoder_layer, num_layers=num_layers)
+4 runs: cls_s1378(ep 0), knn_s1378(ep 0), nograph_s1378(ep 0), single_s1378(ep 0)
+    iter 500/2374  115 ms/iter (all runs)  epoch ETA 3.6 min
+    iter 1000/2374  114 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  114 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  114 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 1/50 lr 1.00e-04 | loss 0.0247 cls 0.0247 adv 0.0000 self 0.0000 | video HTER 32.78 AUC 71.89 | frame HTER 32.65 AUC 72.93 | single-frame video HTER 35.67 AUC 69.15
+[knn_s1378] ep 1/50 lr 1.00e-04 | loss 0.4367 cls 0.0346 adv 0.0417 self 0.3603 | video HTER 22.89 AUC 81.24 | frame HTER 25.49 AUC 81.82 | single-frame video HTER 20.67 AUC 83.92
+[nograph_s1378] ep 1/50 lr 1.00e-04 | loss 0.6714 cls 0.0431 adv 0.0758 self 0.5525 | video HTER 32.44 AUC 73.52 | frame HTER 30.35 AUC 76.04 | single-frame video HTER 29.78 AUC 77.59
+[single_s1378] ep 1/50 lr 1.00e-04 | loss 0.4314 cls 0.0412 adv 0.0456 self 0.3447 | video HTER 19.78 AUC 86.06 | frame HTER 23.45 AUC 84.51 | single-frame video HTER 26.67 AUC 79.05
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 2/50 lr 9.99e-05 | loss 0.0019 cls 0.0019 adv 0.0000 self 0.0000 | video HTER 29.56 AUC 78.85 | frame HTER 29.24 AUC 79.84 | single-frame video HTER 31.56 AUC 76.04
+[knn_s1378] ep 2/50 lr 9.99e-05 | loss 0.1846 cls 0.0059 adv 0.0444 self 0.1343 | video HTER 24.78 AUC 82.40 | frame HTER 27.14 AUC 80.59 | single-frame video HTER 22.11 AUC 86.18
+[nograph_s1378] ep 2/50 lr 9.99e-05 | loss 0.3278 cls 0.0054 adv 0.0734 self 0.2490 | video HTER 21.33 AUC 85.71 | frame HTER 22.17 AUC 85.64 | single-frame video HTER 21.33 AUC 86.50
+[single_s1378] ep 2/50 lr 9.99e-05 | loss 0.1598 cls 0.0066 adv 0.0485 self 0.1047 | video HTER 25.33 AUC 82.38 | frame HTER 26.84 AUC 81.69 | single-frame video HTER 34.00 AUC 74.04
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 3/50 lr 9.96e-05 | loss 0.0013 cls 0.0013 adv 0.0000 self 0.0000 | video HTER 32.44 AUC 73.93 | frame HTER 33.18 AUC 75.50 | single-frame video HTER 34.78 AUC 71.96
+[knn_s1378] ep 3/50 lr 9.96e-05 | loss 0.1445 cls 0.0044 adv 0.0492 self 0.0909 | video HTER 25.22 AUC 81.61 | frame HTER 25.69 AUC 81.78 | single-frame video HTER 23.44 AUC 83.12
+[nograph_s1378] ep 3/50 lr 9.96e-05 | loss 0.2817 cls 0.0035 adv 0.0726 self 0.2056 | video HTER 29.33 AUC 78.49 | frame HTER 27.89 AUC 79.65 | single-frame video HTER 26.67 AUC 81.33
+[single_s1378] ep 3/50 lr 9.96e-05 | loss 0.1238 cls 0.0059 adv 0.0497 self 0.0682 | video HTER 14.33 AUC 92.89 | frame HTER 17.00 AUC 91.30 | single-frame video HTER 21.56 AUC 86.38
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 4/50 lr 9.91e-05 | loss 0.0012 cls 0.0012 adv 0.0000 self 0.0000 | video HTER 33.11 AUC 70.37 | frame HTER 32.80 AUC 72.05 | single-frame video HTER 34.44 AUC 69.09
+[knn_s1378] ep 4/50 lr 9.91e-05 | loss 0.1271 cls 0.0034 adv 0.0569 self 0.0668 | video HTER 27.22 AUC 79.75 | frame HTER 26.55 AUC 81.83 | single-frame video HTER 26.67 AUC 79.30
+[nograph_s1378] ep 4/50 lr 9.91e-05 | loss 0.2600 cls 0.0026 adv 0.0728 self 0.1846 | video HTER 29.67 AUC 78.23 | frame HTER 29.29 AUC 78.82 | single-frame video HTER 30.44 AUC 77.71
+[single_s1378] ep 4/50 lr 9.91e-05 | loss 0.1090 cls 0.0044 adv 0.0572 self 0.0474 | video HTER 28.33 AUC 78.18 | frame HTER 31.19 AUC 77.38 | single-frame video HTER 31.44 AUC 72.96
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 5/50 lr 9.84e-05 | loss 0.0013 cls 0.0013 adv 0.0000 self 0.0000 | video HTER 29.11 AUC 77.19 | frame HTER 29.39 AUC 77.79 | single-frame video HTER 32.33 AUC 74.18
+[knn_s1378] ep 5/50 lr 9.84e-05 | loss 0.1164 cls 0.0033 adv 0.0609 self 0.0521 | video HTER 26.00 AUC 80.46 | frame HTER 25.10 AUC 82.13 | single-frame video HTER 24.44 AUC 82.41
+[nograph_s1378] ep 5/50 lr 9.84e-05 | loss 0.2418 cls 0.0023 adv 0.0735 self 0.1661 | video HTER 29.00 AUC 78.65 | frame HTER 28.16 AUC 79.68 | single-frame video HTER 28.67 AUC 79.70
+[single_s1378] ep 5/50 lr 9.84e-05 | loss 0.1036 cls 0.0038 adv 0.0631 self 0.0367 | video HTER 22.89 AUC 84.37 | frame HTER 24.87 AUC 83.33 | single-frame video HTER 30.44 AUC 77.21
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 6/50 lr 9.76e-05 | loss 0.0012 cls 0.0012 adv 0.0000 self 0.0000 | video HTER 26.22 AUC 79.03 | frame HTER 25.97 AUC 79.40 | single-frame video HTER 28.22 AUC 76.02
+[knn_s1378] ep 6/50 lr 9.76e-05 | loss 0.1081 cls 0.0026 adv 0.0645 self 0.0409 | video HTER 27.44 AUC 78.17 | frame HTER 27.69 AUC 79.52 | single-frame video HTER 28.00 AUC 77.65
+[nograph_s1378] ep 6/50 lr 9.76e-05 | loss 0.2330 cls 0.0019 adv 0.0742 self 0.1569 | video HTER 20.67 AUC 86.50 | frame HTER 22.08 AUC 85.88 | single-frame video HTER 24.89 AUC 82.99
+[single_s1378] ep 6/50 lr 9.76e-05 | loss 0.1003 cls 0.0034 adv 0.0665 self 0.0303 | video HTER 19.22 AUC 88.38 | frame HTER 21.43 AUC 87.21 | single-frame video HTER 27.67 AUC 79.87
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 7/50 lr 9.65e-05 | loss 0.0008 cls 0.0008 adv 0.0000 self 0.0000 | video HTER 24.89 AUC 83.46 | frame HTER 24.89 AUC 84.38 | single-frame video HTER 29.33 AUC 77.99
+[knn_s1378] ep 7/50 lr 9.65e-05 | loss 0.1051 cls 0.0027 adv 0.0677 self 0.0347 | video HTER 26.22 AUC 80.99 | frame HTER 26.47 AUC 81.65 | single-frame video HTER 27.22 AUC 79.08
+[nograph_s1378] ep 7/50 lr 9.65e-05 | loss 0.2232 cls 0.0018 adv 0.0744 self 0.1470 | video HTER 21.22 AUC 84.49 | frame HTER 22.65 AUC 80.76 | single-frame video HTER 23.89 AUC 83.15
+[single_s1378] ep 7/50 lr 9.65e-05 | loss 0.0981 cls 0.0033 adv 0.0702 self 0.0245 | video HTER 17.67 AUC 91.24 | frame HTER 19.30 AUC 89.80 | single-frame video HTER 25.22 AUC 84.36
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 8/50 lr 9.53e-05 | loss 0.0004 cls 0.0004 adv 0.0000 self 0.0000 | video HTER 22.00 AUC 84.46 | frame HTER 23.87 AUC 84.63 | single-frame video HTER 27.00 AUC 79.23
+[knn_s1378] ep 8/50 lr 9.53e-05 | loss 0.0999 cls 0.0020 adv 0.0689 self 0.0289 | video HTER 27.11 AUC 80.24 | frame HTER 28.46 AUC 79.80 | single-frame video HTER 28.89 AUC 77.76
+[nograph_s1378] ep 8/50 lr 9.53e-05 | loss 0.2163 cls 0.0021 adv 0.0745 self 0.1397 | video HTER 25.00 AUC 81.46 | frame HTER 25.27 AUC 81.22 | single-frame video HTER 28.11 AUC 79.45
+[single_s1378] ep 8/50 lr 9.53e-05 | loss 0.0948 cls 0.0029 adv 0.0704 self 0.0215 | video HTER 17.67 AUC 90.97 | frame HTER 19.71 AUC 89.63 | single-frame video HTER 24.22 AUC 84.15
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 9/50 lr 9.39e-05 | loss 0.0005 cls 0.0005 adv 0.0000 self 0.0000 | video HTER 30.56 AUC 74.97 | frame HTER 30.53 AUC 75.04 | single-frame video HTER 35.56 AUC 69.46
+[knn_s1378] ep 9/50 lr 9.39e-05 | loss 0.0978 cls 0.0020 adv 0.0718 self 0.0240 | video HTER 23.78 AUC 83.02 | frame HTER 24.55 AUC 82.71 | single-frame video HTER 25.78 AUC 79.88
+[nograph_s1378] ep 9/50 lr 9.39e-05 | loss 0.2119 cls 0.0014 adv 0.0747 self 0.1358 | video HTER 19.78 AUC 87.36 | frame HTER 18.89 AUC 87.33 | single-frame video HTER 18.44 AUC 87.80
+[single_s1378] ep 9/50 lr 9.39e-05 | loss 0.0926 cls 0.0024 adv 0.0725 self 0.0178 | video HTER 11.11 AUC 94.09 | frame HTER 12.05 AUC 93.63 | single-frame video HTER 17.11 AUC 89.87
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 10/50 lr 9.23e-05 | loss 0.0006 cls 0.0006 adv 0.0000 self 0.0000 | video HTER 24.67 AUC 83.01 | frame HTER 24.93 AUC 82.48 | single-frame video HTER 29.00 AUC 78.07
+[knn_s1378] ep 10/50 lr 9.23e-05 | loss 0.0959 cls 0.0020 adv 0.0711 self 0.0228 | video HTER 26.67 AUC 79.70 | frame HTER 28.22 AUC 78.79 | single-frame video HTER 31.89 AUC 75.54
+[nograph_s1378] ep 10/50 lr 9.23e-05 | loss 0.2051 cls 0.0011 adv 0.0750 self 0.1291 | video HTER 22.89 AUC 82.83 | frame HTER 24.33 AUC 82.14 | single-frame video HTER 24.78 AUC 81.17
+[single_s1378] ep 10/50 lr 9.23e-05 | loss 0.0918 cls 0.0025 adv 0.0731 self 0.0161 | video HTER 12.00 AUC 94.60 | frame HTER 15.57 AUC 92.91 | single-frame video HTER 18.11 AUC 89.67
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 11/50 lr 9.05e-05 | loss 0.0003 cls 0.0003 adv 0.0000 self 0.0000 | video HTER 21.67 AUC 85.74 | frame HTER 21.20 AUC 85.01 | single-frame video HTER 27.44 AUC 79.91
+[knn_s1378] ep 11/50 lr 9.05e-05 | loss 0.0952 cls 0.0018 adv 0.0742 self 0.0192 | video HTER 21.00 AUC 85.84 | frame HTER 22.31 AUC 85.37 | single-frame video HTER 24.56 AUC 81.83
+[nograph_s1378] ep 11/50 lr 9.05e-05 | loss 0.2028 cls 0.0013 adv 0.0757 self 0.1258 | video HTER 23.56 AUC 83.08 | frame HTER 24.69 AUC 82.34 | single-frame video HTER 23.78 AUC 83.61
+[single_s1378] ep 11/50 lr 9.05e-05 | loss 0.0908 cls 0.0021 adv 0.0752 self 0.0135 | video HTER 20.56 AUC 87.02 | frame HTER 21.76 AUC 86.37 | single-frame video HTER 25.89 AUC 81.10
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 12/50 lr 8.86e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 21.33 AUC 85.98 | frame HTER 22.28 AUC 85.18 | single-frame video HTER 27.00 AUC 80.47
+[knn_s1378] ep 12/50 lr 8.86e-05 | loss 0.0945 cls 0.0016 adv 0.0749 self 0.0180 | video HTER 27.89 AUC 78.92 | frame HTER 28.50 AUC 79.45 | single-frame video HTER 31.33 AUC 75.55
+[nograph_s1378] ep 12/50 lr 8.86e-05 | loss 0.2001 cls 0.0012 adv 0.0756 self 0.1233 | video HTER 17.78 AUC 88.02 | frame HTER 20.01 AUC 86.48 | single-frame video HTER 18.56 AUC 87.85
+[single_s1378] ep 12/50 lr 8.86e-05 | loss 0.0910 cls 0.0020 adv 0.0755 self 0.0134 | video HTER 18.33 AUC 89.07 | frame HTER 21.45 AUC 87.57 | single-frame video HTER 23.67 AUC 84.11
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 13/50 lr 8.66e-05 | loss 0.0006 cls 0.0006 adv 0.0000 self 0.0000 | video HTER 20.11 AUC 85.42 | frame HTER 21.56 AUC 84.90 | single-frame video HTER 26.22 AUC 81.02
+[knn_s1378] ep 13/50 lr 8.66e-05 | loss 0.0931 cls 0.0015 adv 0.0762 self 0.0154 | video HTER 14.11 AUC 92.56 | frame HTER 16.83 AUC 91.03 | single-frame video HTER 19.78 AUC 87.03
+[nograph_s1378] ep 13/50 lr 8.66e-05 | loss 0.1966 cls 0.0011 adv 0.0760 self 0.1195 | video HTER 13.56 AUC 92.47 | frame HTER 16.31 AUC 91.07 | single-frame video HTER 18.89 AUC 88.58
+[single_s1378] ep 13/50 lr 8.66e-05 | loss 0.0902 cls 0.0016 adv 0.0765 self 0.0121 | video HTER 15.33 AUC 91.21 | frame HTER 17.51 AUC 90.54 | single-frame video HTER 20.33 AUC 86.70
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 14/50 lr 8.44e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 23.56 AUC 83.24 | frame HTER 25.25 AUC 82.65 | single-frame video HTER 28.33 AUC 78.39
+[knn_s1378] ep 14/50 lr 8.44e-05 | loss 0.0912 cls 0.0008 adv 0.0763 self 0.0141 | video HTER 11.44 AUC 94.25 | frame HTER 13.99 AUC 93.04 | single-frame video HTER 18.00 AUC 88.56
+[nograph_s1378] ep 14/50 lr 8.44e-05 | loss 0.1929 cls 0.0013 adv 0.0762 self 0.1155 | video HTER 14.78 AUC 89.68 | frame HTER 17.53 AUC 88.90 | single-frame video HTER 19.89 AUC 86.65
+[single_s1378] ep 14/50 lr 8.44e-05 | loss 0.0899 cls 0.0021 adv 0.0773 self 0.0106 | video HTER 16.89 AUC 90.99 | frame HTER 19.04 AUC 89.58 | single-frame video HTER 23.00 AUC 84.36
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 15/50 lr 8.21e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 22.78 AUC 83.98 | frame HTER 24.14 AUC 83.31 | single-frame video HTER 28.44 AUC 79.06
+[knn_s1378] ep 15/50 lr 8.21e-05 | loss 0.0905 cls 0.0013 adv 0.0767 self 0.0125 | video HTER 18.11 AUC 86.87 | frame HTER 21.52 AUC 85.65 | single-frame video HTER 21.78 AUC 83.41
+[nograph_s1378] ep 15/50 lr 8.21e-05 | loss 0.1908 cls 0.0006 adv 0.0766 self 0.1137 | video HTER 18.22 AUC 87.21 | frame HTER 20.01 AUC 86.65 | single-frame video HTER 21.44 AUC 85.40
+[single_s1378] ep 15/50 lr 8.21e-05 | loss 0.0905 cls 0.0014 adv 0.0787 self 0.0104 | video HTER 16.67 AUC 91.18 | frame HTER 18.90 AUC 90.18 | single-frame video HTER 21.44 AUC 86.24
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 16/50 lr 7.96e-05 | loss 0.0008 cls 0.0008 adv 0.0000 self 0.0000 | video HTER 17.89 AUC 89.33 | frame HTER 18.40 AUC 88.33 | single-frame video HTER 23.56 AUC 83.48
+[knn_s1378] ep 16/50 lr 7.96e-05 | loss 0.0904 cls 0.0011 adv 0.0768 self 0.0125 | video HTER 11.78 AUC 94.89 | frame HTER 13.85 AUC 92.79 | single-frame video HTER 16.33 AUC 89.59
+[nograph_s1378] ep 16/50 lr 7.96e-05 | loss 0.1896 cls 0.0009 adv 0.0765 self 0.1123 | video HTER 20.56 AUC 85.98 | frame HTER 21.72 AUC 85.77 | single-frame video HTER 24.22 AUC 82.66
+[single_s1378] ep 16/50 lr 7.96e-05 | loss 0.0901 cls 0.0014 adv 0.0789 self 0.0098 | video HTER 16.11 AUC 91.69 | frame HTER 18.49 AUC 90.36 | single-frame video HTER 22.11 AUC 86.26
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 17/50 lr 7.70e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 19.78 AUC 87.34 | frame HTER 20.65 AUC 86.47 | single-frame video HTER 25.56 AUC 81.55
+[knn_s1378] ep 17/50 lr 7.70e-05 | loss 0.0890 cls 0.0012 adv 0.0763 self 0.0114 | video HTER 18.44 AUC 88.66 | frame HTER 19.36 AUC 88.17 | single-frame video HTER 18.67 AUC 88.08
+[nograph_s1378] ep 17/50 lr 7.70e-05 | loss 0.1863 cls 0.0006 adv 0.0765 self 0.1093 | video HTER 17.33 AUC 87.85 | frame HTER 18.16 AUC 87.30 | single-frame video HTER 20.67 AUC 85.51
+[single_s1378] ep 17/50 lr 7.70e-05 | loss 0.0882 cls 0.0012 adv 0.0788 self 0.0082 | video HTER 16.22 AUC 91.85 | frame HTER 18.92 AUC 90.24 | single-frame video HTER 21.11 AUC 86.62
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 18/50 lr 7.43e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 19.22 AUC 88.41 | frame HTER 19.74 AUC 87.21 | single-frame video HTER 24.11 AUC 82.96
+[knn_s1378] ep 18/50 lr 7.43e-05 | loss 0.0882 cls 0.0009 adv 0.0765 self 0.0108 | video HTER 10.44 AUC 95.60 | frame HTER 12.13 AUC 94.57 | single-frame video HTER 13.00 AUC 93.37
+[nograph_s1378] ep 18/50 lr 7.43e-05 | loss 0.1858 cls 0.0006 adv 0.0767 self 0.1085 | video HTER 22.33 AUC 84.15 | frame HTER 23.20 AUC 83.72 | single-frame video HTER 25.56 AUC 82.25
+[single_s1378] ep 18/50 lr 7.43e-05 | loss 0.0890 cls 0.0029 adv 0.0781 self 0.0080 | video HTER 14.22 AUC 92.15 | frame HTER 17.32 AUC 90.82 | single-frame video HTER 20.67 AUC 85.80
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 19/50 lr 7.16e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 20.89 AUC 85.51 | frame HTER 21.31 AUC 84.78 | single-frame video HTER 25.11 AUC 80.27
+[knn_s1378] ep 19/50 lr 7.16e-05 | loss 0.0889 cls 0.0011 adv 0.0780 self 0.0098 | video HTER 16.22 AUC 92.06 | frame HTER 15.90 AUC 91.46 | single-frame video HTER 20.44 AUC 87.18
+[nograph_s1378] ep 19/50 lr 7.16e-05 | loss 0.1820 cls 0.0008 adv 0.0769 self 0.1042 | video HTER 23.67 AUC 81.51 | frame HTER 25.40 AUC 81.28 | single-frame video HTER 24.78 AUC 82.53
+[single_s1378] ep 19/50 lr 7.16e-05 | loss 0.0866 cls 0.0014 adv 0.0778 self 0.0074 | video HTER 22.89 AUC 84.73 | frame HTER 23.99 AUC 84.29 | single-frame video HTER 28.22 AUC 79.50
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 20/50 lr 6.87e-05 | loss 0.0005 cls 0.0005 adv 0.0000 self 0.0000 | video HTER 26.44 AUC 79.41 | frame HTER 26.68 AUC 79.58 | single-frame video HTER 31.00 AUC 73.25
+[knn_s1378] ep 20/50 lr 6.87e-05 | loss 0.0884 cls 0.0007 adv 0.0785 self 0.0092 | video HTER 20.11 AUC 86.88 | frame HTER 20.73 AUC 85.83 | single-frame video HTER 23.11 AUC 83.81
+[nograph_s1378] ep 20/50 lr 6.87e-05 | loss 0.1798 cls 0.0006 adv 0.0768 self 0.1024 | video HTER 19.78 AUC 86.65 | frame HTER 20.61 AUC 85.87 | single-frame video HTER 22.22 AUC 84.21
+[single_s1378] ep 20/50 lr 6.87e-05 | loss 0.0885 cls 0.0012 adv 0.0802 self 0.0070 | video HTER 28.67 AUC 74.89 | frame HTER 28.92 AUC 74.97 | single-frame video HTER 32.78 AUC 71.16
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 21/50 lr 6.58e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 26.00 AUC 79.97 | frame HTER 26.22 AUC 80.05 | single-frame video HTER 31.00 AUC 73.82
+[knn_s1378] ep 21/50 lr 6.58e-05 | loss 0.0893 cls 0.0008 adv 0.0802 self 0.0083 | video HTER 13.56 AUC 91.49 | frame HTER 16.75 AUC 89.20 | single-frame video HTER 16.67 AUC 90.17
+[nograph_s1378] ep 21/50 lr 6.58e-05 | loss 0.1753 cls 0.0006 adv 0.0771 self 0.0976 | video HTER 20.78 AUC 82.85 | frame HTER 22.74 AUC 80.75 | single-frame video HTER 25.22 AUC 83.02
+[single_s1378] ep 21/50 lr 6.58e-05 | loss 0.0883 cls 0.0012 adv 0.0807 self 0.0064 | video HTER 25.78 AUC 81.90 | frame HTER 26.60 AUC 81.45 | single-frame video HTER 29.44 AUC 77.19
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 22/50 lr 6.28e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 25.89 AUC 79.28 | frame HTER 26.86 AUC 78.86 | single-frame video HTER 30.67 AUC 73.19
+[knn_s1378] ep 22/50 lr 6.28e-05 | loss 0.0877 cls 0.0007 adv 0.0793 self 0.0076 | video HTER 15.89 AUC 90.12 | frame HTER 18.50 AUC 87.76 | single-frame video HTER 21.11 AUC 85.53
+[nograph_s1378] ep 22/50 lr 6.28e-05 | loss 0.1779 cls 0.0003 adv 0.0773 self 0.1002 | video HTER 21.33 AUC 83.65 | frame HTER 22.87 AUC 82.57 | single-frame video HTER 23.67 AUC 82.57
+[single_s1378] ep 22/50 lr 6.28e-05 | loss 0.0883 cls 0.0010 adv 0.0818 self 0.0055 | video HTER 23.44 AUC 84.95 | frame HTER 24.66 AUC 84.34 | single-frame video HTER 28.44 AUC 78.79
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 23/50 lr 5.98e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 27.89 AUC 78.20 | frame HTER 28.13 AUC 78.58 | single-frame video HTER 31.44 AUC 73.20
+[knn_s1378] ep 23/50 lr 5.98e-05 | loss 0.0887 cls 0.0009 adv 0.0809 self 0.0069 | video HTER 17.11 AUC 88.39 | frame HTER 20.03 AUC 87.36 | single-frame video HTER 23.00 AUC 82.88
+[nograph_s1378] ep 23/50 lr 5.98e-05 | loss 0.1743 cls 0.0005 adv 0.0773 self 0.0966 | video HTER 23.56 AUC 80.74 | frame HTER 24.71 AUC 78.27 | single-frame video HTER 27.11 AUC 80.82
+[single_s1378] ep 23/50 lr 5.98e-05 | loss 0.0884 cls 0.0009 adv 0.0821 self 0.0054 | video HTER 21.78 AUC 85.53 | frame HTER 24.69 AUC 84.28 | single-frame video HTER 27.89 AUC 79.96
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 24/50 lr 5.67e-05 | loss 0.0002 cls 0.0002 adv 0.0000 self 0.0000 | video HTER 21.67 AUC 82.43 | frame HTER 22.46 AUC 81.88 | single-frame video HTER 26.78 AUC 76.48
+[knn_s1378] ep 24/50 lr 5.67e-05 | loss 0.0882 cls 0.0005 adv 0.0804 self 0.0073 | video HTER 14.89 AUC 91.67 | frame HTER 15.87 AUC 90.48 | single-frame video HTER 17.78 AUC 88.52
+[nograph_s1378] ep 24/50 lr 5.67e-05 | loss 0.1708 cls 0.0005 adv 0.0774 self 0.0928 | video HTER 22.22 AUC 83.92 | frame HTER 23.45 AUC 83.13 | single-frame video HTER 24.11 AUC 82.07
+[single_s1378] ep 24/50 lr 5.67e-05 | loss 0.0882 cls 0.0010 adv 0.0823 self 0.0049 | video HTER 21.67 AUC 86.26 | frame HTER 24.03 AUC 84.71 | single-frame video HTER 28.00 AUC 80.66
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 25/50 lr 5.36e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 22.56 AUC 81.77 | frame HTER 23.32 AUC 81.27 | single-frame video HTER 27.56 AUC 76.45
+[knn_s1378] ep 25/50 lr 5.36e-05 | loss 0.0878 cls 0.0005 adv 0.0797 self 0.0076 | video HTER 11.89 AUC 93.20 | frame HTER 15.20 AUC 91.72 | single-frame video HTER 18.22 AUC 87.64
+[nograph_s1378] ep 25/50 lr 5.36e-05 | loss 0.1728 cls 0.0003 adv 0.0776 self 0.0949 | video HTER 17.78 AUC 88.32 | frame HTER 18.73 AUC 87.27 | single-frame video HTER 19.89 AUC 86.80
+[single_s1378] ep 25/50 lr 5.36e-05 | loss 0.0880 cls 0.0010 adv 0.0820 self 0.0050 | video HTER 16.44 AUC 90.14 | frame HTER 20.20 AUC 88.47 | single-frame video HTER 23.33 AUC 84.81
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 26/50 lr 5.05e-05 | loss 0.0001 cls 0.0001 adv 0.0000 self 0.0000 | video HTER 24.11 AUC 80.48 | frame HTER 25.23 AUC 80.33 | single-frame video HTER 29.33 AUC 75.47
+[knn_s1378] ep 26/50 lr 5.05e-05 | loss 0.0882 cls 0.0004 adv 0.0806 self 0.0073 | video HTER 16.56 AUC 89.84 | frame HTER 18.22 AUC 88.51 | single-frame video HTER 22.11 AUC 83.32
+[nograph_s1378] ep 26/50 lr 5.05e-05 | loss 0.1708 cls 0.0004 adv 0.0775 self 0.0929 | video HTER 20.67 AUC 85.98 | frame HTER 21.96 AUC 84.40 | single-frame video HTER 24.67 AUC 82.70
+[single_s1378] ep 26/50 lr 5.05e-05 | loss 0.0874 cls 0.0010 adv 0.0823 self 0.0041 | video HTER 24.33 AUC 83.29 | frame HTER 25.31 AUC 83.02 | single-frame video HTER 27.56 AUC 79.07
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 27/50 lr 4.74e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 25.44 AUC 81.07 | frame HTER 26.19 AUC 80.96 | single-frame video HTER 30.56 AUC 75.31
+[knn_s1378] ep 27/50 lr 4.74e-05 | loss 0.0873 cls 0.0005 adv 0.0806 self 0.0061 | video HTER 23.22 AUC 84.71 | frame HTER 24.44 AUC 83.71 | single-frame video HTER 28.89 AUC 78.17
+[nograph_s1378] ep 27/50 lr 4.74e-05 | loss 0.1688 cls 0.0003 adv 0.0777 self 0.0908 | video HTER 15.22 AUC 88.91 | frame HTER 18.37 AUC 87.25 | single-frame video HTER 22.56 AUC 84.86
+[single_s1378] ep 27/50 lr 4.74e-05 | loss 0.0877 cls 0.0005 adv 0.0827 self 0.0045 | video HTER 19.67 AUC 87.29 | frame HTER 20.91 AUC 86.74 | single-frame video HTER 24.00 AUC 82.25
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 28/50 lr 4.43e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 25.11 AUC 80.85 | frame HTER 25.87 AUC 80.76 | single-frame video HTER 29.56 AUC 75.55
+[knn_s1378] ep 28/50 lr 4.43e-05 | loss 0.0883 cls 0.0003 adv 0.0818 self 0.0062 | video HTER 23.00 AUC 84.86 | frame HTER 23.88 AUC 84.43 | single-frame video HTER 26.67 AUC 81.33
+[nograph_s1378] ep 28/50 lr 4.43e-05 | loss 0.1676 cls 0.0004 adv 0.0778 self 0.0894 | video HTER 17.78 AUC 87.84 | frame HTER 18.70 AUC 86.34 | single-frame video HTER 23.11 AUC 84.50
+[single_s1378] ep 28/50 lr 4.43e-05 | loss 0.0878 cls 0.0008 adv 0.0832 self 0.0039 | video HTER 16.11 AUC 89.76 | frame HTER 19.91 AUC 88.42 | single-frame video HTER 20.78 AUC 84.97
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 29/50 lr 4.12e-05 | loss 0.0002 cls 0.0002 adv 0.0000 self 0.0000 | video HTER 21.33 AUC 85.87 | frame HTER 22.50 AUC 85.04 | single-frame video HTER 28.44 AUC 79.05
+[knn_s1378] ep 29/50 lr 4.12e-05 | loss 0.0873 cls 0.0003 adv 0.0815 self 0.0055 | video HTER 16.11 AUC 91.99 | frame HTER 18.46 AUC 90.55 | single-frame video HTER 20.89 AUC 88.17
+[nograph_s1378] ep 29/50 lr 4.12e-05 | loss 0.1667 cls 0.0002 adv 0.0778 self 0.0888 | video HTER 18.00 AUC 87.87 | frame HTER 18.43 AUC 86.97 | single-frame video HTER 21.56 AUC 85.53
+[single_s1378] ep 29/50 lr 4.12e-05 | loss 0.0878 cls 0.0006 adv 0.0835 self 0.0037 | video HTER 16.44 AUC 90.59 | frame HTER 18.74 AUC 89.42 | single-frame video HTER 21.11 AUC 85.44
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 30/50 lr 3.82e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 22.78 AUC 84.72 | frame HTER 23.21 AUC 83.66 | single-frame video HTER 28.56 AUC 77.63
+[knn_s1378] ep 30/50 lr 3.82e-05 | loss 0.0873 cls 0.0004 adv 0.0813 self 0.0056 | video HTER 17.78 AUC 88.95 | frame HTER 19.83 AUC 87.80 | single-frame video HTER 22.89 AUC 83.63
+[nograph_s1378] ep 30/50 lr 3.82e-05 | loss 0.1644 cls 0.0002 adv 0.0779 self 0.0863 | video HTER 17.89 AUC 86.96 | frame HTER 18.84 AUC 86.18 | single-frame video HTER 22.33 AUC 84.63
+[single_s1378] ep 30/50 lr 3.82e-05 | loss 0.0875 cls 0.0006 adv 0.0832 self 0.0037 | video HTER 16.78 AUC 89.79 | frame HTER 18.49 AUC 89.28 | single-frame video HTER 20.89 AUC 84.56
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 31/50 lr 3.52e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 22.89 AUC 84.44 | frame HTER 23.14 AUC 83.45 | single-frame video HTER 28.22 AUC 77.54
+[knn_s1378] ep 31/50 lr 3.52e-05 | loss 0.0870 cls 0.0002 adv 0.0818 self 0.0050 | video HTER 18.67 AUC 89.32 | frame HTER 19.76 AUC 88.65 | single-frame video HTER 23.22 AUC 84.51
+[nograph_s1378] ep 31/50 lr 3.52e-05 | loss 0.1623 cls 0.0002 adv 0.0779 self 0.0841 | video HTER 15.67 AUC 90.20 | frame HTER 15.76 AUC 89.09 | single-frame video HTER 19.11 AUC 88.64
+[single_s1378] ep 31/50 lr 3.52e-05 | loss 0.0872 cls 0.0006 adv 0.0832 self 0.0034 | video HTER 11.78 AUC 94.48 | frame HTER 14.13 AUC 93.31 | single-frame video HTER 15.22 AUC 90.99
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 32/50 lr 3.23e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 22.56 AUC 83.70 | frame HTER 23.63 AUC 82.73 | single-frame video HTER 29.33 AUC 77.02
+[knn_s1378] ep 32/50 lr 3.23e-05 | loss 0.0873 cls 0.0002 adv 0.0819 self 0.0052 | video HTER 12.78 AUC 93.40 | frame HTER 15.40 AUC 91.62 | single-frame video HTER 16.56 AUC 88.61
+[nograph_s1378] ep 32/50 lr 3.23e-05 | loss 0.1634 cls 0.0001 adv 0.0780 self 0.0853 | video HTER 20.44 AUC 84.19 | frame HTER 20.82 AUC 83.13 | single-frame video HTER 22.67 AUC 83.84
+[single_s1378] ep 32/50 lr 3.23e-05 | loss 0.0861 cls 0.0004 adv 0.0822 self 0.0035 | video HTER 15.56 AUC 91.22 | frame HTER 17.94 AUC 89.73 | single-frame video HTER 21.22 AUC 86.46
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 33/50 lr 2.94e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 20.78 AUC 86.49 | frame HTER 21.21 AUC 84.54 | single-frame video HTER 26.11 AUC 79.62
+[knn_s1378] ep 33/50 lr 2.94e-05 | loss 0.0875 cls 0.0003 adv 0.0821 self 0.0051 | video HTER 15.44 AUC 91.26 | frame HTER 17.42 AUC 89.53 | single-frame video HTER 22.00 AUC 85.25
+[nograph_s1378] ep 33/50 lr 2.94e-05 | loss 0.1610 cls 0.0001 adv 0.0781 self 0.0828 | video HTER 20.67 AUC 85.23 | frame HTER 21.64 AUC 84.63 | single-frame video HTER 26.33 AUC 80.48
+[single_s1378] ep 33/50 lr 2.94e-05 | loss 0.0868 cls 0.0006 adv 0.0830 self 0.0032 | video HTER 14.89 AUC 91.20 | frame HTER 18.07 AUC 89.74 | single-frame video HTER 21.33 AUC 86.64
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 34/50 lr 2.67e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 20.00 AUC 85.78 | frame HTER 20.85 AUC 84.03 | single-frame video HTER 26.22 AUC 79.38
+[knn_s1378] ep 34/50 lr 2.67e-05 | loss 0.0873 cls 0.0003 adv 0.0825 self 0.0046 | video HTER 11.00 AUC 94.72 | frame HTER 13.24 AUC 93.75 | single-frame video HTER 16.11 AUC 91.23
+[nograph_s1378] ep 34/50 lr 2.67e-05 | loss 0.1614 cls 0.0003 adv 0.0780 self 0.0830 | video HTER 18.00 AUC 87.80 | frame HTER 18.68 AUC 87.20 | single-frame video HTER 22.33 AUC 84.78
+[single_s1378] ep 34/50 lr 2.67e-05 | loss 0.0879 cls 0.0003 adv 0.0842 self 0.0033 | video HTER 21.11 AUC 86.57 | frame HTER 22.39 AUC 85.53 | single-frame video HTER 23.89 AUC 81.84
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 35/50 lr 2.40e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 22.89 AUC 83.16 | frame HTER 23.36 AUC 81.68 | single-frame video HTER 30.11 AUC 74.94
+[knn_s1378] ep 35/50 lr 2.40e-05 | loss 0.0869 cls 0.0001 adv 0.0824 self 0.0043 | video HTER 12.33 AUC 93.58 | frame HTER 14.18 AUC 92.48 | single-frame video HTER 17.56 AUC 89.34
+[nograph_s1378] ep 35/50 lr 2.40e-05 | loss 0.1599 cls 0.0000 adv 0.0780 self 0.0819 | video HTER 17.67 AUC 88.21 | frame HTER 18.06 AUC 87.23 | single-frame video HTER 21.33 AUC 86.23
+[single_s1378] ep 35/50 lr 2.40e-05 | loss 0.0870 cls 0.0005 adv 0.0833 self 0.0032 | video HTER 19.00 AUC 88.94 | frame HTER 21.28 AUC 87.30 | single-frame video HTER 24.22 AUC 83.46
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 36/50 lr 2.14e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 24.11 AUC 81.26 | frame HTER 24.80 AUC 79.73 | single-frame video HTER 31.11 AUC 73.70
+[knn_s1378] ep 36/50 lr 2.14e-05 | loss 0.0866 cls 0.0001 adv 0.0825 self 0.0039 | video HTER 19.44 AUC 87.48 | frame HTER 20.66 AUC 86.85 | single-frame video HTER 23.67 AUC 82.85
+[nograph_s1378] ep 36/50 lr 2.14e-05 | loss 0.1599 cls 0.0001 adv 0.0781 self 0.0817 | video HTER 18.33 AUC 85.96 | frame HTER 20.04 AUC 84.58 | single-frame video HTER 23.44 AUC 83.66
+[single_s1378] ep 36/50 lr 2.14e-05 | loss 0.0869 cls 0.0004 adv 0.0837 self 0.0028 | video HTER 18.22 AUC 88.55 | frame HTER 20.89 AUC 87.14 | single-frame video HTER 23.89 AUC 83.99
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 37/50 lr 1.89e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 24.78 AUC 81.27 | frame HTER 25.07 AUC 79.49 | single-frame video HTER 30.44 AUC 73.68
+[knn_s1378] ep 37/50 lr 1.89e-05 | loss 0.0860 cls 0.0002 adv 0.0822 self 0.0036 | video HTER 17.11 AUC 88.32 | frame HTER 19.93 AUC 87.16 | single-frame video HTER 23.67 AUC 83.11
+[nograph_s1378] ep 37/50 lr 1.89e-05 | loss 0.1559 cls 0.0001 adv 0.0782 self 0.0776 | video HTER 14.44 AUC 89.83 | frame HTER 17.17 AUC 87.55 | single-frame video HTER 19.11 AUC 87.84
+[single_s1378] ep 37/50 lr 1.89e-05 | loss 0.0871 cls 0.0001 adv 0.0846 self 0.0024 | video HTER 23.44 AUC 82.73 | frame HTER 25.37 AUC 82.01 | single-frame video HTER 28.56 AUC 78.19
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 38/50 lr 1.66e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 21.00 AUC 83.87 | frame HTER 23.58 AUC 82.81 | single-frame video HTER 28.44 AUC 76.93
+[knn_s1378] ep 38/50 lr 1.66e-05 | loss 0.0871 cls 0.0002 adv 0.0832 self 0.0037 | video HTER 23.11 AUC 83.08 | frame HTER 25.77 AUC 82.36 | single-frame video HTER 27.89 AUC 79.05
+[nograph_s1378] ep 38/50 lr 1.66e-05 | loss 0.1562 cls 0.0001 adv 0.0782 self 0.0779 | video HTER 16.89 AUC 89.06 | frame HTER 17.84 AUC 87.62 | single-frame video HTER 22.33 AUC 85.25
+[single_s1378] ep 38/50 lr 1.66e-05 | loss 0.0878 cls 0.0002 adv 0.0850 self 0.0025 | video HTER 15.89 AUC 90.78 | frame HTER 18.72 AUC 89.13 | single-frame video HTER 19.67 AUC 86.77
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 39/50 lr 1.44e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 21.44 AUC 83.42 | frame HTER 23.87 AUC 82.48 | single-frame video HTER 28.56 AUC 76.73
+[knn_s1378] ep 39/50 lr 1.44e-05 | loss 0.0872 cls 0.0001 adv 0.0831 self 0.0039 | video HTER 23.33 AUC 82.82 | frame HTER 25.48 AUC 82.11 | single-frame video HTER 27.00 AUC 79.39
+[nograph_s1378] ep 39/50 lr 1.44e-05 | loss 0.1562 cls 0.0000 adv 0.0782 self 0.0780 | video HTER 16.56 AUC 88.72 | frame HTER 17.75 AUC 86.79 | single-frame video HTER 20.44 AUC 86.33
+[single_s1378] ep 39/50 lr 1.44e-05 | loss 0.0871 cls 0.0002 adv 0.0842 self 0.0028 | video HTER 16.67 AUC 89.19 | frame HTER 19.22 AUC 88.21 | single-frame video HTER 20.67 AUC 85.12
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 40/50 lr 1.24e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 22.44 AUC 83.14 | frame HTER 23.61 AUC 82.35 | single-frame video HTER 27.78 AUC 76.71
+[knn_s1378] ep 40/50 lr 1.24e-05 | loss 0.0864 cls 0.0001 adv 0.0827 self 0.0036 | video HTER 20.67 AUC 85.71 | frame HTER 22.21 AUC 85.52 | single-frame video HTER 23.89 AUC 82.64
+[nograph_s1378] ep 40/50 lr 1.24e-05 | loss 0.1560 cls 0.0000 adv 0.0782 self 0.0777 | video HTER 19.11 AUC 86.50 | frame HTER 19.87 AUC 85.67 | single-frame video HTER 23.33 AUC 83.49
+[single_s1378] ep 40/50 lr 1.24e-05 | loss 0.0863 cls 0.0003 adv 0.0837 self 0.0023 | video HTER 18.89 AUC 87.05 | frame HTER 20.84 AUC 86.27 | single-frame video HTER 23.44 AUC 82.24
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 41/50 lr 1.05e-05 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 23.44 AUC 82.82 | frame HTER 23.87 AUC 81.65 | single-frame video HTER 27.78 AUC 76.23
+[knn_s1378] ep 41/50 lr 1.05e-05 | loss 0.0868 cls 0.0001 adv 0.0827 self 0.0040 | video HTER 21.33 AUC 85.87 | frame HTER 22.32 AUC 85.24 | single-frame video HTER 24.33 AUC 82.17
+[nograph_s1378] ep 41/50 lr 1.05e-05 | loss 0.1542 cls 0.0002 adv 0.0782 self 0.0759 | video HTER 15.67 AUC 89.77 | frame HTER 16.75 AUC 88.41 | single-frame video HTER 19.89 AUC 87.26
+[single_s1378] ep 41/50 lr 1.05e-05 | loss 0.0870 cls 0.0002 adv 0.0845 self 0.0024 | video HTER 15.11 AUC 90.85 | frame HTER 17.61 AUC 89.68 | single-frame video HTER 19.56 AUC 87.07
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 42/50 lr 8.71e-06 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 22.00 AUC 84.71 | frame HTER 22.93 AUC 83.25 | single-frame video HTER 28.00 AUC 78.10
+[knn_s1378] ep 42/50 lr 8.71e-06 | loss 0.0869 cls 0.0001 adv 0.0828 self 0.0041 | video HTER 17.11 AUC 89.80 | frame HTER 19.55 AUC 88.81 | single-frame video HTER 22.67 AUC 84.91
+[nograph_s1378] ep 42/50 lr 8.71e-06 | loss 0.1548 cls 0.0001 adv 0.0783 self 0.0764 | video HTER 15.67 AUC 89.60 | frame HTER 17.20 AUC 88.36 | single-frame video HTER 20.78 AUC 86.11
+[single_s1378] ep 42/50 lr 8.71e-06 | loss 0.0868 cls 0.0002 adv 0.0843 self 0.0022 | video HTER 14.56 AUC 91.27 | frame HTER 17.76 AUC 89.94 | single-frame video HTER 18.56 AUC 87.81
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 43/50 lr 7.12e-06 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 21.67 AUC 84.67 | frame HTER 22.16 AUC 83.06 | single-frame video HTER 27.00 AUC 78.59
+[knn_s1378] ep 43/50 lr 7.12e-06 | loss 0.0874 cls 0.0001 adv 0.0835 self 0.0039 | video HTER 21.11 AUC 86.82 | frame HTER 23.31 AUC 86.03 | single-frame video HTER 25.89 AUC 82.32
+[nograph_s1378] ep 43/50 lr 7.12e-06 | loss 0.1553 cls 0.0000 adv 0.0783 self 0.0769 | video HTER 16.22 AUC 89.64 | frame HTER 16.97 AUC 88.38 | single-frame video HTER 19.78 AUC 87.30
+[single_s1378] ep 43/50 lr 7.12e-06 | loss 0.0872 cls 0.0002 adv 0.0848 self 0.0022 | video HTER 14.11 AUC 91.78 | frame HTER 17.57 AUC 90.35 | single-frame video HTER 18.00 AUC 87.96
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 44/50 lr 5.71e-06 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 22.67 AUC 84.38 | frame HTER 22.73 AUC 82.82 | single-frame video HTER 28.33 AUC 77.44
+[knn_s1378] ep 44/50 lr 5.71e-06 | loss 0.0872 cls 0.0001 adv 0.0838 self 0.0033 | video HTER 23.33 AUC 85.00 | frame HTER 24.77 AUC 84.57 | single-frame video HTER 27.67 AUC 80.41
+[nograph_s1378] ep 44/50 lr 5.71e-06 | loss 0.1556 cls 0.0000 adv 0.0784 self 0.0772 | video HTER 14.44 AUC 90.66 | frame HTER 16.15 AUC 89.17 | single-frame video HTER 20.00 AUC 86.87
+[single_s1378] ep 44/50 lr 5.71e-06 | loss 0.0877 cls 0.0002 adv 0.0850 self 0.0025 | video HTER 13.89 AUC 92.12 | frame HTER 17.18 AUC 90.53 | single-frame video HTER 17.33 AUC 88.72
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 45/50 lr 4.48e-06 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 22.56 AUC 84.02 | frame HTER 22.97 AUC 82.75 | single-frame video HTER 27.89 AUC 77.01
+[knn_s1378] ep 45/50 lr 4.48e-06 | loss 0.0876 cls 0.0000 adv 0.0838 self 0.0037 | video HTER 23.56 AUC 85.41 | frame HTER 24.73 AUC 84.58 | single-frame video HTER 25.78 AUC 81.47
+[nograph_s1378] ep 45/50 lr 4.48e-06 | loss 0.1543 cls 0.0000 adv 0.0784 self 0.0759 | video HTER 15.89 AUC 89.32 | frame HTER 17.00 AUC 87.62 | single-frame video HTER 20.22 AUC 86.77
+[single_s1378] ep 45/50 lr 4.48e-06 | loss 0.0872 cls 0.0001 adv 0.0847 self 0.0024 | video HTER 13.22 AUC 92.81 | frame HTER 16.47 AUC 91.27 | single-frame video HTER 16.44 AUC 89.32
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 46/50 lr 3.42e-06 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 21.89 AUC 84.81 | frame HTER 22.31 AUC 83.31 | single-frame video HTER 27.89 AUC 77.69
+[knn_s1378] ep 46/50 lr 3.42e-06 | loss 0.0870 cls 0.0001 adv 0.0838 self 0.0031 | video HTER 20.33 AUC 88.60 | frame HTER 21.87 AUC 87.28 | single-frame video HTER 23.89 AUC 84.00
+[nograph_s1378] ep 46/50 lr 3.42e-06 | loss 0.1538 cls 0.0000 adv 0.0784 self 0.0754 | video HTER 16.00 AUC 89.47 | frame HTER 17.20 AUC 88.08 | single-frame video HTER 20.67 AUC 86.43
+[single_s1378] ep 46/50 lr 3.42e-06 | loss 0.0873 cls 0.0001 adv 0.0850 self 0.0022 | video HTER 12.89 AUC 92.71 | frame HTER 16.59 AUC 91.00 | single-frame video HTER 16.78 AUC 88.59
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 47/50 lr 2.56e-06 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 22.44 AUC 84.08 | frame HTER 23.06 AUC 82.58 | single-frame video HTER 28.56 AUC 77.01
+[knn_s1378] ep 47/50 lr 2.56e-06 | loss 0.0869 cls 0.0000 adv 0.0839 self 0.0030 | video HTER 19.89 AUC 88.56 | frame HTER 21.82 AUC 87.31 | single-frame video HTER 23.56 AUC 84.06
+[nograph_s1378] ep 47/50 lr 2.56e-06 | loss 0.1540 cls 0.0000 adv 0.0783 self 0.0757 | video HTER 15.78 AUC 89.92 | frame HTER 16.85 AUC 88.37 | single-frame video HTER 20.33 AUC 86.86
+[single_s1378] ep 47/50 lr 2.56e-06 | loss 0.0873 cls 0.0002 adv 0.0850 self 0.0021 | video HTER 14.44 AUC 91.83 | frame HTER 17.40 AUC 90.07 | single-frame video HTER 18.00 AUC 87.86
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 48/50 lr 1.88e-06 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 21.56 AUC 83.83 | frame HTER 23.54 AUC 82.83 | single-frame video HTER 27.89 AUC 77.13
+[knn_s1378] ep 48/50 lr 1.88e-06 | loss 0.0872 cls 0.0000 adv 0.0842 self 0.0030 | video HTER 17.67 AUC 90.58 | frame HTER 19.96 AUC 88.88 | single-frame video HTER 23.11 AUC 85.28
+[nograph_s1378] ep 48/50 lr 1.88e-06 | loss 0.1532 cls 0.0000 adv 0.0782 self 0.0750 | video HTER 15.33 AUC 89.94 | frame HTER 16.79 AUC 88.14 | single-frame video HTER 20.56 AUC 86.54
+[single_s1378] ep 48/50 lr 1.88e-06 | loss 0.0870 cls 0.0001 adv 0.0849 self 0.0020 | video HTER 15.33 AUC 91.10 | frame HTER 18.29 AUC 89.33 | single-frame video HTER 19.11 AUC 86.45
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.7 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 49/50 lr 1.39e-06 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 22.67 AUC 83.48 | frame HTER 23.49 AUC 82.29 | single-frame video HTER 28.00 AUC 76.45
+[knn_s1378] ep 49/50 lr 1.39e-06 | loss 0.0879 cls 0.0000 adv 0.0843 self 0.0036 | video HTER 18.56 AUC 89.75 | frame HTER 20.53 AUC 88.29 | single-frame video HTER 23.11 AUC 85.03
+[nograph_s1378] ep 49/50 lr 1.39e-06 | loss 0.1519 cls 0.0000 adv 0.0783 self 0.0736 | video HTER 15.67 AUC 90.08 | frame HTER 16.80 AUC 88.30 | single-frame video HTER 20.22 AUC 87.13
+[single_s1378] ep 49/50 lr 1.39e-06 | loss 0.0869 cls 0.0001 adv 0.0850 self 0.0019 | video HTER 15.56 AUC 90.62 | frame HTER 18.61 AUC 88.77 | single-frame video HTER 19.56 AUC 86.07
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+    iter 500/2374  113 ms/iter (all runs)  epoch ETA 3.5 min
+    iter 1000/2374  113 ms/iter (all runs)  epoch ETA 2.6 min
+    iter 1500/2374  113 ms/iter (all runs)  epoch ETA 1.6 min
+    iter 2000/2374  113 ms/iter (all runs)  epoch ETA 0.7 min
+[cls_s1378] ep 50/50 lr 1.10e-06 | loss 0.0000 cls 0.0000 adv 0.0000 self 0.0000 | video HTER 21.89 AUC 84.68 | frame HTER 22.44 AUC 83.06 | single-frame video HTER 27.89 AUC 77.69
+[knn_s1378] ep 50/50 lr 1.10e-06 | loss 0.0871 cls 0.0000 adv 0.0843 self 0.0027 | video HTER 16.33 AUC 91.53 | frame HTER 18.75 AUC 89.84 | single-frame video HTER 21.67 AUC 86.26
+[nograph_s1378] ep 50/50 lr 1.10e-06 | loss 0.1537 cls 0.0001 adv 0.0784 self 0.0753 | video HTER 14.44 AUC 91.25 | frame HTER 15.82 AUC 89.68 | single-frame video HTER 20.00 AUC 86.97
+[single_s1378] ep 50/50 lr 1.10e-06 | loss 0.0872 cls 0.0002 adv 0.0850 self 0.0019 | video HTER 16.00 AUC 90.30 | frame HTER 18.98 AUC 88.44 | single-frame video HTER 20.22 AUC 85.79
+== epoch done: train 4.5 min, eval+save 0.2 min for 4 runs
+ALL RUNS DONE

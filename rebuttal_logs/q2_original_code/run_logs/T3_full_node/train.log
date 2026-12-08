@@ -1,0 +1,702 @@
+2026-12-03 17:14:20 | ========================================================================
+2026-12-03 17:14:20 | RAGFAS training run: custom
+2026-12-03 17:14:20 | log file : rebuttal_runs/T3_full_node/logs/train_custom_20261203_171420.log
+2026-12-03 17:14:20 | config   : {'protocol': 'custom', 'data': {'train_list': '/home/hassan-hossein/single_image_graph_face_anti_spoofing/train/graph_train_O_M.txt', 'test_list': '/home/hassan-hossein/single_image_graph_face_anti_spoofing/train/graph_test_C.txt', 'landmark_colors': '/home/hassan-hossein/ragfas_rerun/assets/landmark_colors.npy', 'num_workers': 4, 'pin_memory': True}, 'model': {'hidden_channels': 128, 'cheb_order': 2, 'in_channels': None, 'num_domains': None, 'classifier': {'tokens': 128, 'levels': 4, 'embed_dim': 8, 'num_layers': 5, 'num_heads': 8}, 'region_head': {'embed_dim': 64, 'num_layers': 10, 'num_heads': 8, 'num_classes': 7, 'num_samples': 64, 'conv': 'cheb'}, 'discriminator': {'pooling': 'node', 'num_sage_layers': 4, 'dropnode_prob': 0.3}, 'dropnode': {'prob': 0.3, 'first_two_blocks': False, 'enable_prob': 0.5}, 'grl': {'alpha': 10.0, 'max_iter': 4000, 'max_coeff': 1.0}}, 'train': {'seed': 1378, 'epochs': 100, 'batch_size': 64, 'lr': 0.0001, 'lr_step': 500, 'lr_gamma': 0.5, 'w_cls': 1.0, 'w_adv': 1.0, 'w_self': 1.0, 'focal_gamma': 2.0, 'resume': False, 'selection_metric': 'person_auc', 'log_every': 100000, 'device': 'auto'}, 'output': {'dir': 'rebuttal_runs/T3_full_node', 'save_scores': False}}
+2026-12-03 17:14:20 | torch 2.5.1+cu124 | device: cuda
+2026-12-03 17:14:29 | num_domains=2 domains=['M', 'O'] | node features=640
+2026-12-03 17:14:29 | trainable parameters: 3.80M
+2026-12-03 17:14:29 | model:
+RAGFAS(
+  (generator): GraphFeatureGenerator(
+    (conv1): ChebConv(640, 128, K=2, normalization=sym)
+    (conv2): ChebConv(128, 128, K=2, normalization=sym)
+    (conv3): ChebConv(128, 128, K=2, normalization=sym)
+    (conv4): ChebConv(128, 128, K=2, normalization=sym)
+    (conv5): ChebConv(256, 128, K=2, normalization=sym)
+    (conv6): ChebConv(128, 128, K=2, normalization=sym)
+    (conv7): ChebConv(128, 128, K=2, normalization=sym)
+    (conv8): ChebConv(128, 128, K=2, normalization=sym)
+    (drop_1): RandomNodeDropout()
+    (drop_2): RandomNodeDropout()
+    (drop_3): RandomNodeDropout()
+    (drop_4): RandomNodeDropout()
+    (drop_5): RandomNodeDropout()
+    (drop_6): RandomNodeDropout()
+    (b1): BatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (b2): BatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (b3): BatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (b4): BatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (b5): BatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (b6): BatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (b7): BatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  )
+  (classifier): MultiLevelTokenClassifier(
+    (project): Linear(in_features=4, out_features=8, bias=True)
+    (encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-4): 5 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=8, out_features=8, bias=True)
+          )
+          (linear1): Linear(in_features=8, out_features=2048, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+          (linear2): Linear(in_features=2048, out_features=8, bias=True)
+          (norm1): LayerNorm((8,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((8,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.1, inplace=False)
+          (dropout2): Dropout(p=0.1, inplace=False)
+        )
+      )
+    )
+    (head): Linear(in_features=1024, out_features=1, bias=True)
+  )
+  (discriminator): DomainDiscriminator(
+    (grl): GradientReversal(alpha=10.0, max_iter=4000, max_coeff=1.0)
+    (conv1): GraphSAGE(128, 128, num_layers=2)
+    (conv2): GraphSAGE(128, 128, num_layers=2)
+    (conv3): GraphSAGE(128, 128, num_layers=2)
+    (conv4): GraphSAGE(128, 128, num_layers=2)
+    (drop_1): RandomNodeDropout()
+    (drop_2): RandomNodeDropout()
+    (fc2): Linear(in_features=128, out_features=2, bias=True)
+  )
+  (region_head): RegionPredictionNetwork(
+    (cheb1): ChebConv(128, 128, K=2, normalization=sym)
+    (cheb2): ChebConv(128, 128, K=2, normalization=sym)
+    (head): RegionTransformerHead(
+      (project): Linear(in_features=1, out_features=64, bias=True)
+      (encoder): TransformerEncoder(
+        (layers): ModuleList(
+          (0-9): 10 x TransformerEncoderLayer(
+            (self_attn): MultiheadAttention(
+              (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+            )
+            (linear1): Linear(in_features=64, out_features=2048, bias=True)
+            (dropout): Dropout(p=0.1, inplace=False)
+            (linear2): Linear(in_features=2048, out_features=64, bias=True)
+            (norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+            (norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+            (dropout1): Dropout(p=0.1, inplace=False)
+            (dropout2): Dropout(p=0.1, inplace=False)
+          )
+        )
+      )
+      (head): Linear(in_features=8192, out_features=7, bias=True)
+    )
+  )
+)
+2026-12-03 17:14:29 | Training from scratch (resume=False or no checkpoint found).
+2026-12-03 17:14:29 | metrics csv: rebuttal_runs/T3_full_node/logs/metrics_custom_20261203_171429.csv
+2026-12-03 17:22:24 | [EPOCH 1] TRAIN LOSSES: cls=0.045952 | adv=0.041805 | self=0.337435 | total=0.425192
+2026-12-03 17:23:49 | [EPOCH 1][test][Frame ] ACC=0.7824 HTER=0.2082 AUC=0.8676 ERR=0.2082 TPR=0.8100
+2026-12-03 17:23:49 | [EPOCH 1][test][Person] ACC=0.7717 HTER=0.2011 AUC=0.8612 ERR=0.2011 TPR=0.8533
+2026-12-03 17:23:49 |   scores: /tmp/ragfas_eval__alhtifo/score.txt
+2026-12-03 17:23:49 |   person: /tmp/ragfas_eval__alhtifo/score_person.txt
+2026-12-03 17:23:49 | improve: person_auc -1.0000 -> 0.8612 | saving rebuttal_runs/T3_full_node/checkpoints/custom_best.pth
+2026-12-03 17:23:49 | [EPOCH 1] done. lr=1.00e-04 | best person_auc=0.8612
+2026-12-03 17:34:01 | [EPOCH 2] TRAIN LOSSES: cls=0.006615 | adv=0.041985 | self=0.114207 | total=0.162807
+2026-12-03 17:35:29 | [EPOCH 2][test][Frame ] ACC=0.8076 HTER=0.1930 AUC=0.8783 ERR=0.1930 TPR=0.8057
+2026-12-03 17:35:29 | [EPOCH 2][test][Person] ACC=0.8300 HTER=0.1956 AUC=0.8719 ERR=0.1956 TPR=0.7533
+2026-12-03 17:35:29 |   scores: /tmp/ragfas_eval_bp83eoz8/score.txt
+2026-12-03 17:35:29 |   person: /tmp/ragfas_eval_bp83eoz8/score_person.txt
+2026-12-03 17:35:29 | improve: person_auc 0.8612 -> 0.8719 | saving rebuttal_runs/T3_full_node/checkpoints/custom_best.pth
+2026-12-03 17:35:29 | [EPOCH 2] done. lr=1.00e-04 | best person_auc=0.8719
+2026-12-03 17:45:49 | [EPOCH 3] TRAIN LOSSES: cls=0.004102 | adv=0.049663 | self=0.071868 | total=0.125634
+2026-12-03 17:47:20 | [EPOCH 3][test][Frame ] ACC=0.8316 HTER=0.1737 AUC=0.8832 ERR=0.1737 TPR=0.8159
+2026-12-03 17:47:20 | [EPOCH 3][test][Person] ACC=0.8383 HTER=0.1811 AUC=0.8770 ERR=0.1811 TPR=0.7800
+2026-12-03 17:47:20 |   scores: /tmp/ragfas_eval_99stxqu0/score.txt
+2026-12-03 17:47:20 |   person: /tmp/ragfas_eval_99stxqu0/score_person.txt
+2026-12-03 17:47:20 | improve: person_auc 0.8719 -> 0.8770 | saving rebuttal_runs/T3_full_node/checkpoints/custom_best.pth
+2026-12-03 17:47:20 | [EPOCH 3] done. lr=1.00e-04 | best person_auc=0.8770
+2026-12-03 17:57:48 | [EPOCH 4] TRAIN LOSSES: cls=0.004335 | adv=0.054090 | self=0.052349 | total=0.110774
+2026-12-03 17:59:17 | [EPOCH 4][test][Frame ] ACC=0.8289 HTER=0.1801 AUC=0.8933 ERR=0.1801 TPR=0.8024
+2026-12-03 17:59:17 | [EPOCH 4][test][Person] ACC=0.8400 HTER=0.1733 AUC=0.8925 ERR=0.1733 TPR=0.8000
+2026-12-03 17:59:17 |   scores: /tmp/ragfas_eval_6_sxq_ao/score.txt
+2026-12-03 17:59:17 |   person: /tmp/ragfas_eval_6_sxq_ao/score_person.txt
+2026-12-03 17:59:17 | improve: person_auc 0.8770 -> 0.8925 | saving rebuttal_runs/T3_full_node/checkpoints/custom_best.pth
+2026-12-03 17:59:17 | [EPOCH 4] done. lr=1.00e-04 | best person_auc=0.8925
+2026-12-03 18:09:48 | [EPOCH 5] TRAIN LOSSES: cls=0.004436 | adv=0.058257 | self=0.040514 | total=0.103207
+2026-12-03 18:11:20 | [EPOCH 5][test][Frame ] ACC=0.8606 HTER=0.1440 AUC=0.9195 ERR=0.1440 TPR=0.8471
+2026-12-03 18:11:20 | [EPOCH 5][test][Person] ACC=0.8700 HTER=0.1311 AUC=0.9242 ERR=0.1311 TPR=0.8667
+2026-12-03 18:11:20 |   scores: /tmp/ragfas_eval__k3i_yd7/score.txt
+2026-12-03 18:11:20 |   person: /tmp/ragfas_eval__k3i_yd7/score_person.txt
+2026-12-03 18:11:20 | improve: person_auc 0.8925 -> 0.9242 | saving rebuttal_runs/T3_full_node/checkpoints/custom_best.pth
+2026-12-03 18:11:20 | [EPOCH 5] done. lr=1.00e-04 | best person_auc=0.9242
+2026-12-03 18:22:05 | [EPOCH 6] TRAIN LOSSES: cls=0.003455 | adv=0.061793 | self=0.032685 | total=0.097933
+2026-12-03 18:23:36 | [EPOCH 6][test][Frame ] ACC=0.8465 HTER=0.1706 AUC=0.8882 ERR=0.1706 TPR=0.7964
+2026-12-03 18:23:36 | [EPOCH 6][test][Person] ACC=0.8550 HTER=0.1633 AUC=0.8899 ERR=0.1633 TPR=0.8000
+2026-12-03 18:23:36 |   scores: /tmp/ragfas_eval_gnbnkp6f/score.txt
+2026-12-03 18:23:36 |   person: /tmp/ragfas_eval_gnbnkp6f/score_person.txt
+2026-12-03 18:23:36 | [EPOCH 6] done. lr=1.00e-04 | best person_auc=0.9242
+2026-12-03 18:34:17 | [EPOCH 7] TRAIN LOSSES: cls=0.002754 | adv=0.066076 | self=0.027668 | total=0.096498
+2026-12-03 18:35:48 | [EPOCH 7][test][Frame ] ACC=0.8505 HTER=0.1585 AUC=0.9046 ERR=0.1585 TPR=0.8241
+2026-12-03 18:35:48 | [EPOCH 7][test][Person] ACC=0.8800 HTER=0.1422 AUC=0.9090 ERR=0.1422 TPR=0.8133
+2026-12-03 18:35:48 |   scores: /tmp/ragfas_eval_mdyqdte_/score.txt
+2026-12-03 18:35:48 |   person: /tmp/ragfas_eval_mdyqdte_/score_person.txt
+2026-12-03 18:35:48 | [EPOCH 7] done. lr=1.00e-04 | best person_auc=0.9242
+2026-12-03 18:46:36 | [EPOCH 8] TRAIN LOSSES: cls=0.002391 | adv=0.066536 | self=0.024992 | total=0.093919
+2026-12-03 18:48:08 | [EPOCH 8][test][Frame ] ACC=0.8632 HTER=0.1678 AUC=0.8971 ERR=0.1678 TPR=0.7721
+2026-12-03 18:48:08 | [EPOCH 8][test][Person] ACC=0.8633 HTER=0.1600 AUC=0.9009 ERR=0.1600 TPR=0.7933
+2026-12-03 18:48:08 |   scores: /tmp/ragfas_eval_tnnj8v7k/score.txt
+2026-12-03 18:48:08 |   person: /tmp/ragfas_eval_tnnj8v7k/score_person.txt
+2026-12-03 18:48:08 | [EPOCH 8] done. lr=1.00e-04 | best person_auc=0.9242
+2026-12-03 18:59:01 | [EPOCH 9] TRAIN LOSSES: cls=0.002274 | adv=0.067982 | self=0.020921 | total=0.091178
+2026-12-03 19:00:34 | [EPOCH 9][test][Frame ] ACC=0.8783 HTER=0.1311 AUC=0.9279 ERR=0.1311 TPR=0.8508
+2026-12-03 19:00:34 | [EPOCH 9][test][Person] ACC=0.8867 HTER=0.1244 AUC=0.9346 ERR=0.1244 TPR=0.8533
+2026-12-03 19:00:34 |   scores: /tmp/ragfas_eval_za2qsmrq/score.txt
+2026-12-03 19:00:34 |   person: /tmp/ragfas_eval_za2qsmrq/score_person.txt
+2026-12-03 19:00:34 | improve: person_auc 0.9242 -> 0.9346 | saving rebuttal_runs/T3_full_node/checkpoints/custom_best.pth
+2026-12-03 19:00:34 | [EPOCH 9] done. lr=1.00e-04 | best person_auc=0.9346
+2026-12-03 19:11:28 | [EPOCH 10] TRAIN LOSSES: cls=0.002365 | adv=0.072213 | self=0.019397 | total=0.093975
+2026-12-03 19:12:59 | [EPOCH 10][test][Frame ] ACC=0.8976 HTER=0.1369 AUC=0.9374 ERR=0.1369 TPR=0.7964
+2026-12-03 19:12:59 | [EPOCH 10][test][Person] ACC=0.9083 HTER=0.1167 AUC=0.9449 ERR=0.1167 TPR=0.8333
+2026-12-03 19:12:59 |   scores: /tmp/ragfas_eval_r4exmitf/score.txt
+2026-12-03 19:12:59 |   person: /tmp/ragfas_eval_r4exmitf/score_person.txt
+2026-12-03 19:12:59 | improve: person_auc 0.9346 -> 0.9449 | saving rebuttal_runs/T3_full_node/checkpoints/custom_best.pth
+2026-12-03 19:12:59 | [EPOCH 10] done. lr=1.00e-04 | best person_auc=0.9449
+2026-12-03 19:23:46 | [EPOCH 11] TRAIN LOSSES: cls=0.002238 | adv=0.072995 | self=0.015935 | total=0.091168
+2026-12-03 19:25:18 | [EPOCH 11][test][Frame ] ACC=0.9172 HTER=0.1017 AUC=0.9602 ERR=0.1017 TPR=0.8618
+2026-12-03 19:25:18 | [EPOCH 11][test][Person] ACC=0.9233 HTER=0.0844 AUC=0.9699 ERR=0.0844 TPR=0.9000
+2026-12-03 19:25:18 |   scores: /tmp/ragfas_eval_qzp2kaoy/score.txt
+2026-12-03 19:25:18 |   person: /tmp/ragfas_eval_qzp2kaoy/score_person.txt
+2026-12-03 19:25:18 | improve: person_auc 0.9449 -> 0.9699 | saving rebuttal_runs/T3_full_node/checkpoints/custom_best.pth
+2026-12-03 19:25:18 | [EPOCH 11] done. lr=1.00e-04 | best person_auc=0.9699
+2026-12-03 19:36:10 | [EPOCH 12] TRAIN LOSSES: cls=0.002272 | adv=0.074085 | self=0.014716 | total=0.091074
+2026-12-03 19:37:42 | [EPOCH 12][test][Frame ] ACC=0.8640 HTER=0.1589 AUC=0.9108 ERR=0.1589 TPR=0.7968
+2026-12-03 19:37:42 | [EPOCH 12][test][Person] ACC=0.8833 HTER=0.1356 AUC=0.9191 ERR=0.1356 TPR=0.8267
+2026-12-03 19:37:42 |   scores: /tmp/ragfas_eval_io_uesg0/score.txt
+2026-12-03 19:37:42 |   person: /tmp/ragfas_eval_io_uesg0/score_person.txt
+2026-12-03 19:37:42 | [EPOCH 12] done. lr=1.00e-04 | best person_auc=0.9699
+2026-12-03 19:48:29 | [EPOCH 13] TRAIN LOSSES: cls=0.001476 | adv=0.074394 | self=0.014038 | total=0.089908
+2026-12-03 19:50:01 | [EPOCH 13][test][Frame ] ACC=0.8380 HTER=0.1567 AUC=0.9096 ERR=0.1567 TPR=0.8534
+2026-12-03 19:50:01 | [EPOCH 13][test][Person] ACC=0.8483 HTER=0.1544 AUC=0.9182 ERR=0.1544 TPR=0.8400
+2026-12-03 19:50:01 |   scores: /tmp/ragfas_eval_ns3od9rm/score.txt
+2026-12-03 19:50:01 |   person: /tmp/ragfas_eval_ns3od9rm/score_person.txt
+2026-12-03 19:50:01 | [EPOCH 13] done. lr=1.00e-04 | best person_auc=0.9699
+2026-12-03 20:00:50 | [EPOCH 14] TRAIN LOSSES: cls=0.002395 | adv=0.076560 | self=0.012839 | total=0.091794
+2026-12-03 20:02:23 | [EPOCH 14][test][Frame ] ACC=0.8764 HTER=0.1203 AUC=0.9464 ERR=0.1203 TPR=0.8862
+2026-12-03 20:02:23 | [EPOCH 14][test][Person] ACC=0.8833 HTER=0.1067 AUC=0.9497 ERR=0.1067 TPR=0.9133
+2026-12-03 20:02:23 |   scores: /tmp/ragfas_eval_v5h25nad/score.txt
+2026-12-03 20:02:23 |   person: /tmp/ragfas_eval_v5h25nad/score_person.txt
+2026-12-03 20:02:23 | [EPOCH 14] done. lr=1.00e-04 | best person_auc=0.9699
+2026-12-03 20:13:13 | [EPOCH 15] TRAIN LOSSES: cls=0.001231 | adv=0.076944 | self=0.010185 | total=0.088360
+2026-12-03 20:14:46 | [EPOCH 15][test][Frame ] ACC=0.8861 HTER=0.1287 AUC=0.9429 ERR=0.1287 TPR=0.8426
+2026-12-03 20:14:46 | [EPOCH 15][test][Person] ACC=0.8883 HTER=0.1078 AUC=0.9587 ERR=0.1078 TPR=0.9000
+2026-12-03 20:14:46 |   scores: /tmp/ragfas_eval_6vwh9gwj/score.txt
+2026-12-03 20:14:46 |   person: /tmp/ragfas_eval_6vwh9gwj/score_person.txt
+2026-12-03 20:14:46 | [EPOCH 15] done. lr=1.00e-04 | best person_auc=0.9699
+2026-12-03 20:25:36 | [EPOCH 16] TRAIN LOSSES: cls=0.001859 | adv=0.076865 | self=0.010003 | total=0.088727
+2026-12-03 20:27:09 | [EPOCH 16][test][Frame ] ACC=0.9183 HTER=0.1008 AUC=0.9681 ERR=0.1008 TPR=0.8621
+2026-12-03 20:27:09 | [EPOCH 16][test][Person] ACC=0.9317 HTER=0.0767 AUC=0.9760 ERR=0.0767 TPR=0.9067
+2026-12-03 20:27:09 |   scores: /tmp/ragfas_eval_g4bm1xhy/score.txt
+2026-12-03 20:27:09 |   person: /tmp/ragfas_eval_g4bm1xhy/score_person.txt
+2026-12-03 20:27:09 | improve: person_auc 0.9699 -> 0.9760 | saving rebuttal_runs/T3_full_node/checkpoints/custom_best.pth
+2026-12-03 20:27:09 | [EPOCH 16] done. lr=1.00e-04 | best person_auc=0.9760
+2026-12-03 20:37:59 | [EPOCH 17] TRAIN LOSSES: cls=0.001630 | adv=0.077715 | self=0.009581 | total=0.088925
+2026-12-03 20:39:31 | [EPOCH 17][test][Frame ] ACC=0.9262 HTER=0.0789 AUC=0.9724 ERR=0.0789 TPR=0.9111
+2026-12-03 20:39:31 | [EPOCH 17][test][Person] ACC=0.9500 HTER=0.0489 AUC=0.9838 ERR=0.0489 TPR=0.9533
+2026-12-03 20:39:31 |   scores: /tmp/ragfas_eval_5x7f8c6k/score.txt
+2026-12-03 20:39:31 |   person: /tmp/ragfas_eval_5x7f8c6k/score_person.txt
+2026-12-03 20:39:31 | improve: person_auc 0.9760 -> 0.9838 | saving rebuttal_runs/T3_full_node/checkpoints/custom_best.pth
+2026-12-03 20:39:32 | [EPOCH 17] done. lr=1.00e-04 | best person_auc=0.9838
+2026-12-03 20:50:24 | [EPOCH 18] TRAIN LOSSES: cls=0.001249 | adv=0.077771 | self=0.008845 | total=0.087865
+2026-12-03 20:51:56 | [EPOCH 18][test][Frame ] ACC=0.8721 HTER=0.1396 AUC=0.9102 ERR=0.1396 TPR=0.8378
+2026-12-03 20:51:56 | [EPOCH 18][test][Person] ACC=0.8800 HTER=0.1400 AUC=0.9203 ERR=0.1400 TPR=0.8200
+2026-12-03 20:51:56 |   scores: /tmp/ragfas_eval_49ema8gi/score.txt
+2026-12-03 20:51:56 |   person: /tmp/ragfas_eval_49ema8gi/score_person.txt
+2026-12-03 20:51:56 | [EPOCH 18] done. lr=1.00e-04 | best person_auc=0.9838
+2026-12-03 21:02:48 | [EPOCH 19] TRAIN LOSSES: cls=0.001216 | adv=0.079008 | self=0.008483 | total=0.088707
+2026-12-03 21:04:20 | [EPOCH 19][test][Frame ] ACC=0.8653 HTER=0.1526 AUC=0.9238 ERR=0.1526 TPR=0.8126
+2026-12-03 21:04:20 | [EPOCH 19][test][Person] ACC=0.8583 HTER=0.1322 AUC=0.9324 ERR=0.1322 TPR=0.8867
+2026-12-03 21:04:20 |   scores: /tmp/ragfas_eval_69gwktzs/score.txt
+2026-12-03 21:04:20 |   person: /tmp/ragfas_eval_69gwktzs/score_person.txt
+2026-12-03 21:04:20 | [EPOCH 19] done. lr=1.00e-04 | best person_auc=0.9838
+2026-12-03 21:15:12 | [EPOCH 20] TRAIN LOSSES: cls=0.001891 | adv=0.079271 | self=0.008341 | total=0.089503
+2026-12-03 21:16:44 | [EPOCH 20][test][Frame ] ACC=0.8487 HTER=0.1602 AUC=0.9070 ERR=0.1602 TPR=0.8226
+2026-12-03 21:16:44 | [EPOCH 20][test][Person] ACC=0.8717 HTER=0.1411 AUC=0.9235 ERR=0.1411 TPR=0.8333
+2026-12-03 21:16:44 |   scores: /tmp/ragfas_eval_7ae2goag/score.txt
+2026-12-03 21:16:44 |   person: /tmp/ragfas_eval_7ae2goag/score_person.txt
+2026-12-03 21:16:44 | [EPOCH 20] done. lr=1.00e-04 | best person_auc=0.9838
+2026-12-03 21:27:38 | [EPOCH 21] TRAIN LOSSES: cls=0.000805 | adv=0.080816 | self=0.007826 | total=0.089446
+2026-12-03 21:29:10 | [EPOCH 21][test][Frame ] ACC=0.8705 HTER=0.1433 AUC=0.9292 ERR=0.1433 TPR=0.8298
+2026-12-03 21:29:10 | [EPOCH 21][test][Person] ACC=0.9067 HTER=0.1222 AUC=0.9425 ERR=0.1222 TPR=0.8200
+2026-12-03 21:29:10 |   scores: /tmp/ragfas_eval_685z5g56/score.txt
+2026-12-03 21:29:10 |   person: /tmp/ragfas_eval_685z5g56/score_person.txt
+2026-12-03 21:29:10 | [EPOCH 21] done. lr=1.00e-04 | best person_auc=0.9838
+2026-12-03 21:40:01 | [EPOCH 22] TRAIN LOSSES: cls=0.001111 | adv=0.080643 | self=0.006719 | total=0.088473
+2026-12-03 21:41:36 | [EPOCH 22][test][Frame ] ACC=0.9178 HTER=0.0982 AUC=0.9591 ERR=0.0982 TPR=0.8708
+2026-12-03 21:41:36 | [EPOCH 22][test][Person] ACC=0.9283 HTER=0.0744 AUC=0.9724 ERR=0.0744 TPR=0.9200
+2026-12-03 21:41:36 |   scores: /tmp/ragfas_eval_6fik6qbr/score.txt
+2026-12-03 21:41:36 |   person: /tmp/ragfas_eval_6fik6qbr/score_person.txt
+2026-12-03 21:41:36 | [EPOCH 22] done. lr=1.00e-04 | best person_auc=0.9838
+2026-12-03 21:52:28 | [EPOCH 23] TRAIN LOSSES: cls=0.001166 | adv=0.080428 | self=0.006934 | total=0.088528
+2026-12-03 21:54:00 | [EPOCH 23][test][Frame ] ACC=0.8271 HTER=0.1777 AUC=0.9026 ERR=0.1777 TPR=0.8130
+2026-12-03 21:54:00 | [EPOCH 23][test][Person] ACC=0.8350 HTER=0.1633 AUC=0.9118 ERR=0.1633 TPR=0.8400
+2026-12-03 21:54:00 |   scores: /tmp/ragfas_eval_pj21b9zn/score.txt
+2026-12-03 21:54:00 |   person: /tmp/ragfas_eval_pj21b9zn/score_person.txt
+2026-12-03 21:54:00 | [EPOCH 23] done. lr=1.00e-04 | best person_auc=0.9838
+2026-12-03 22:04:53 | [EPOCH 24] TRAIN LOSSES: cls=0.000811 | adv=0.081427 | self=0.006348 | total=0.088587
+2026-12-03 22:06:26 | [EPOCH 24][test][Frame ] ACC=0.8750 HTER=0.1475 AUC=0.9208 ERR=0.1475 TPR=0.8091
+2026-12-03 22:06:26 | [EPOCH 24][test][Person] ACC=0.8883 HTER=0.1322 AUC=0.9281 ERR=0.1322 TPR=0.8267
+2026-12-03 22:06:26 |   scores: /tmp/ragfas_eval_xd5mmcbz/score.txt
+2026-12-03 22:06:26 |   person: /tmp/ragfas_eval_xd5mmcbz/score_person.txt
+2026-12-03 22:06:26 | [EPOCH 24] done. lr=1.00e-04 | best person_auc=0.9838
+2026-12-03 22:17:19 | [EPOCH 25] TRAIN LOSSES: cls=0.001184 | adv=0.082199 | self=0.004940 | total=0.088323
+2026-12-03 22:18:51 | [EPOCH 25][test][Frame ] ACC=0.9003 HTER=0.1132 AUC=0.9546 ERR=0.1132 TPR=0.8606
+2026-12-03 22:18:51 | [EPOCH 25][test][Person] ACC=0.9217 HTER=0.0833 AUC=0.9681 ERR=0.0833 TPR=0.9067
+2026-12-03 22:18:51 |   scores: /tmp/ragfas_eval_ajkn4qmq/score.txt
+2026-12-03 22:18:51 |   person: /tmp/ragfas_eval_ajkn4qmq/score_person.txt
+2026-12-03 22:18:51 | [EPOCH 25] done. lr=1.00e-04 | best person_auc=0.9838
+2026-12-03 22:29:43 | [EPOCH 26] TRAIN LOSSES: cls=0.001039 | adv=0.081498 | self=0.006207 | total=0.088744
+2026-12-03 22:31:15 | [EPOCH 26][test][Frame ] ACC=0.8646 HTER=0.1613 AUC=0.9137 ERR=0.1613 TPR=0.7886
+2026-12-03 22:31:15 | [EPOCH 26][test][Person] ACC=0.8650 HTER=0.1211 AUC=0.9305 ERR=0.1211 TPR=0.9067
+2026-12-03 22:31:15 |   scores: /tmp/ragfas_eval_d0_w9tox/score.txt
+2026-12-03 22:31:15 |   person: /tmp/ragfas_eval_d0_w9tox/score_person.txt
+2026-12-03 22:31:15 | [EPOCH 26] done. lr=1.00e-04 | best person_auc=0.9838
+2026-12-03 22:42:06 | [EPOCH 27] TRAIN LOSSES: cls=0.000768 | adv=0.082219 | self=0.005335 | total=0.088322
+2026-12-03 22:43:38 | [EPOCH 27][test][Frame ] ACC=0.9267 HTER=0.0810 AUC=0.9679 ERR=0.0810 TPR=0.9041
+2026-12-03 22:43:38 | [EPOCH 27][test][Person] ACC=0.9467 HTER=0.0622 AUC=0.9796 ERR=0.0622 TPR=0.9200
+2026-12-03 22:43:38 |   scores: /tmp/ragfas_eval_26h4z3sg/score.txt
+2026-12-03 22:43:38 |   person: /tmp/ragfas_eval_26h4z3sg/score_person.txt
+2026-12-03 22:43:38 | [EPOCH 27] done. lr=1.00e-04 | best person_auc=0.9838
+2026-12-03 22:54:28 | [EPOCH 28] TRAIN LOSSES: cls=0.000805 | adv=0.082627 | self=0.005210 | total=0.088641
+2026-12-03 22:56:00 | [EPOCH 28][test][Frame ] ACC=0.9223 HTER=0.0916 AUC=0.9689 ERR=0.0916 TPR=0.8816
+2026-12-03 22:56:00 | [EPOCH 28][test][Person] ACC=0.9283 HTER=0.0700 AUC=0.9790 ERR=0.0700 TPR=0.9333
+2026-12-03 22:56:00 |   scores: /tmp/ragfas_eval_sunjfeu1/score.txt
+2026-12-03 22:56:00 |   person: /tmp/ragfas_eval_sunjfeu1/score_person.txt
+2026-12-03 22:56:00 | [EPOCH 28] done. lr=1.00e-04 | best person_auc=0.9838
+2026-12-03 23:06:59 | [EPOCH 29] TRAIN LOSSES: cls=0.000895 | adv=0.082457 | self=0.004922 | total=0.088274
+2026-12-03 23:08:32 | [EPOCH 29][test][Frame ] ACC=0.9011 HTER=0.1078 AUC=0.9504 ERR=0.1078 TPR=0.8749
+2026-12-03 23:08:32 | [EPOCH 29][test][Person] ACC=0.9367 HTER=0.0822 AUC=0.9642 ERR=0.0822 TPR=0.8800
+2026-12-03 23:08:32 |   scores: /tmp/ragfas_eval_1ogkh0yt/score.txt
+2026-12-03 23:08:32 |   person: /tmp/ragfas_eval_1ogkh0yt/score_person.txt
+2026-12-03 23:08:32 | [EPOCH 29] done. lr=1.00e-04 | best person_auc=0.9838
+2026-12-03 23:19:27 | [EPOCH 30] TRAIN LOSSES: cls=0.000707 | adv=0.082788 | self=0.004744 | total=0.088239
+2026-12-03 23:20:59 | [EPOCH 30][test][Frame ] ACC=0.9361 HTER=0.0732 AUC=0.9759 ERR=0.0732 TPR=0.9089
+2026-12-03 23:20:59 | [EPOCH 30][test][Person] ACC=0.9583 HTER=0.0411 AUC=0.9865 ERR=0.0411 TPR=0.9600
+2026-12-03 23:20:59 |   scores: /tmp/ragfas_eval_nvr7f775/score.txt
+2026-12-03 23:20:59 |   person: /tmp/ragfas_eval_nvr7f775/score_person.txt
+2026-12-03 23:20:59 | improve: person_auc 0.9838 -> 0.9865 | saving rebuttal_runs/T3_full_node/checkpoints/custom_best.pth
+2026-12-03 23:20:59 | [EPOCH 30] done. lr=1.00e-04 | best person_auc=0.9865
+2026-12-03 23:31:52 | [EPOCH 31] TRAIN LOSSES: cls=0.001124 | adv=0.082911 | self=0.004826 | total=0.088862
+2026-12-03 23:33:25 | [EPOCH 31][test][Frame ] ACC=0.9115 HTER=0.1110 AUC=0.9614 ERR=0.1110 TPR=0.8454
+2026-12-03 23:33:25 | [EPOCH 31][test][Person] ACC=0.9150 HTER=0.0922 AUC=0.9657 ERR=0.0922 TPR=0.8933
+2026-12-03 23:33:25 |   scores: /tmp/ragfas_eval_yz4fqbzf/score.txt
+2026-12-03 23:33:25 |   person: /tmp/ragfas_eval_yz4fqbzf/score_person.txt
+2026-12-03 23:33:25 | [EPOCH 31] done. lr=1.00e-04 | best person_auc=0.9865
+2026-12-03 23:44:20 | [EPOCH 32] TRAIN LOSSES: cls=0.000451 | adv=0.083470 | self=0.004155 | total=0.088075
+2026-12-03 23:45:52 | [EPOCH 32][test][Frame ] ACC=0.9024 HTER=0.1050 AUC=0.9539 ERR=0.1050 TPR=0.8809
+2026-12-03 23:45:52 | [EPOCH 32][test][Person] ACC=0.9067 HTER=0.0844 AUC=0.9641 ERR=0.0844 TPR=0.9333
+2026-12-03 23:45:52 |   scores: /tmp/ragfas_eval_n0qcex_1/score.txt
+2026-12-03 23:45:52 |   person: /tmp/ragfas_eval_n0qcex_1/score_person.txt
+2026-12-03 23:45:52 | [EPOCH 32] done. lr=1.00e-04 | best person_auc=0.9865
+2026-12-03 23:56:48 | [EPOCH 33] TRAIN LOSSES: cls=0.001050 | adv=0.082256 | self=0.004931 | total=0.088237
+2026-12-03 23:58:20 | [EPOCH 33][test][Frame ] ACC=0.9341 HTER=0.0700 AUC=0.9817 ERR=0.0700 TPR=0.9222
+2026-12-03 23:58:20 | [EPOCH 33][test][Person] ACC=0.9383 HTER=0.0478 AUC=0.9898 ERR=0.0478 TPR=0.9800
+2026-12-03 23:58:20 |   scores: /tmp/ragfas_eval_qhlky7rq/score.txt
+2026-12-03 23:58:20 |   person: /tmp/ragfas_eval_qhlky7rq/score_person.txt
+2026-12-03 23:58:20 | improve: person_auc 0.9865 -> 0.9898 | saving rebuttal_runs/T3_full_node/checkpoints/custom_best.pth
+2026-12-03 23:58:20 | [EPOCH 33] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 00:09:16 | [EPOCH 34] TRAIN LOSSES: cls=0.000416 | adv=0.083826 | self=0.003838 | total=0.088080
+2026-12-04 00:10:49 | [EPOCH 34][test][Frame ] ACC=0.9095 HTER=0.1090 AUC=0.9458 ERR=0.1090 TPR=0.8551
+2026-12-04 00:10:49 | [EPOCH 34][test][Person] ACC=0.8833 HTER=0.1067 AUC=0.9565 ERR=0.1067 TPR=0.9133
+2026-12-04 00:10:49 |   scores: /tmp/ragfas_eval_1d9hl5a0/score.txt
+2026-12-04 00:10:49 |   person: /tmp/ragfas_eval_1d9hl5a0/score_person.txt
+2026-12-04 00:10:49 | [EPOCH 34] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 00:21:41 | [EPOCH 35] TRAIN LOSSES: cls=0.000943 | adv=0.082752 | self=0.004411 | total=0.088106
+2026-12-04 00:23:13 | [EPOCH 35][test][Frame ] ACC=0.9273 HTER=0.0807 AUC=0.9711 ERR=0.0807 TPR=0.9037
+2026-12-04 00:23:13 | [EPOCH 35][test][Person] ACC=0.9417 HTER=0.0589 AUC=0.9802 ERR=0.0589 TPR=0.9400
+2026-12-04 00:23:13 |   scores: /tmp/ragfas_eval_tcvv0b84/score.txt
+2026-12-04 00:23:13 |   person: /tmp/ragfas_eval_tcvv0b84/score_person.txt
+2026-12-04 00:23:13 | [EPOCH 35] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 00:34:05 | [EPOCH 36] TRAIN LOSSES: cls=0.000687 | adv=0.084529 | self=0.003948 | total=0.089163
+2026-12-04 00:35:38 | [EPOCH 36][test][Frame ] ACC=0.8558 HTER=0.1333 AUC=0.9327 ERR=0.1333 TPR=0.8877
+2026-12-04 00:35:38 | [EPOCH 36][test][Person] ACC=0.8933 HTER=0.0978 AUC=0.9500 ERR=0.0978 TPR=0.9200
+2026-12-04 00:35:38 |   scores: /tmp/ragfas_eval_wjgwoxgq/score.txt
+2026-12-04 00:35:38 |   person: /tmp/ragfas_eval_wjgwoxgq/score_person.txt
+2026-12-04 00:35:38 | [EPOCH 36] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 00:46:30 | [EPOCH 37] TRAIN LOSSES: cls=0.000735 | adv=0.083870 | self=0.003859 | total=0.088465
+2026-12-04 00:48:03 | [EPOCH 37][test][Frame ] ACC=0.8281 HTER=0.1726 AUC=0.8969 ERR=0.1726 TPR=0.8261
+2026-12-04 00:48:03 | [EPOCH 37][test][Person] ACC=0.8717 HTER=0.1589 AUC=0.9113 ERR=0.1589 TPR=0.7800
+2026-12-04 00:48:03 |   scores: /tmp/ragfas_eval_8yg585h0/score.txt
+2026-12-04 00:48:03 |   person: /tmp/ragfas_eval_8yg585h0/score_person.txt
+2026-12-04 00:48:03 | [EPOCH 37] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 00:58:56 | [EPOCH 38] TRAIN LOSSES: cls=0.000452 | adv=0.083915 | self=0.004006 | total=0.088374
+2026-12-04 01:00:29 | [EPOCH 38][test][Frame ] ACC=0.8608 HTER=0.1257 AUC=0.9382 ERR=0.1257 TPR=0.9005
+2026-12-04 01:00:29 | [EPOCH 38][test][Person] ACC=0.9033 HTER=0.0911 AUC=0.9530 ERR=0.0911 TPR=0.9200
+2026-12-04 01:00:29 |   scores: /tmp/ragfas_eval_evppzkh4/score.txt
+2026-12-04 01:00:29 |   person: /tmp/ragfas_eval_evppzkh4/score_person.txt
+2026-12-04 01:00:29 | [EPOCH 38] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 01:11:22 | [EPOCH 39] TRAIN LOSSES: cls=0.000767 | adv=0.084259 | self=0.003709 | total=0.088735
+2026-12-04 01:12:56 | [EPOCH 39][test][Frame ] ACC=0.8558 HTER=0.1388 AUC=0.9358 ERR=0.1388 TPR=0.8716
+2026-12-04 01:12:56 | [EPOCH 39][test][Person] ACC=0.8883 HTER=0.1144 AUC=0.9519 ERR=0.1144 TPR=0.8800
+2026-12-04 01:12:56 |   scores: /tmp/ragfas_eval_ub3gw9qf/score.txt
+2026-12-04 01:12:56 |   person: /tmp/ragfas_eval_ub3gw9qf/score_person.txt
+2026-12-04 01:12:56 | [EPOCH 39] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 01:23:50 | [EPOCH 40] TRAIN LOSSES: cls=0.000302 | adv=0.085404 | self=0.003586 | total=0.089291
+2026-12-04 01:25:23 | [EPOCH 40][test][Frame ] ACC=0.9234 HTER=0.0820 AUC=0.9699 ERR=0.0820 TPR=0.9076
+2026-12-04 01:25:23 | [EPOCH 40][test][Person] ACC=0.9400 HTER=0.0622 AUC=0.9813 ERR=0.0622 TPR=0.9333
+2026-12-04 01:25:23 |   scores: /tmp/ragfas_eval_80kvnlfc/score.txt
+2026-12-04 01:25:23 |   person: /tmp/ragfas_eval_80kvnlfc/score_person.txt
+2026-12-04 01:25:23 | [EPOCH 40] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 01:36:20 | [EPOCH 41] TRAIN LOSSES: cls=0.000988 | adv=0.083987 | self=0.002726 | total=0.087701
+2026-12-04 01:37:52 | [EPOCH 41][test][Frame ] ACC=0.9227 HTER=0.0937 AUC=0.9642 ERR=0.0937 TPR=0.8747
+2026-12-04 01:37:52 | [EPOCH 41][test][Person] ACC=0.9333 HTER=0.0689 AUC=0.9716 ERR=0.0689 TPR=0.9267
+2026-12-04 01:37:52 |   scores: /tmp/ragfas_eval_rx5c57_v/score.txt
+2026-12-04 01:37:52 |   person: /tmp/ragfas_eval_rx5c57_v/score_person.txt
+2026-12-04 01:37:52 | [EPOCH 41] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 01:48:46 | [EPOCH 42] TRAIN LOSSES: cls=0.000385 | adv=0.084415 | self=0.003372 | total=0.088172
+2026-12-04 01:50:19 | [EPOCH 42][test][Frame ] ACC=0.9170 HTER=0.0902 AUC=0.9639 ERR=0.0902 TPR=0.8957
+2026-12-04 01:50:19 | [EPOCH 42][test][Person] ACC=0.9350 HTER=0.0656 AUC=0.9769 ERR=0.0656 TPR=0.9333
+2026-12-04 01:50:19 |   scores: /tmp/ragfas_eval_267epk6b/score.txt
+2026-12-04 01:50:19 |   person: /tmp/ragfas_eval_267epk6b/score_person.txt
+2026-12-04 01:50:19 | [EPOCH 42] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 02:01:12 | [EPOCH 43] TRAIN LOSSES: cls=0.000666 | adv=0.083736 | self=0.003336 | total=0.087738
+2026-12-04 02:02:45 | [EPOCH 43][test][Frame ] ACC=0.9009 HTER=0.0995 AUC=0.9600 ERR=0.0995 TPR=0.8998
+2026-12-04 02:02:45 | [EPOCH 43][test][Person] ACC=0.9367 HTER=0.0756 AUC=0.9706 ERR=0.0756 TPR=0.9000
+2026-12-04 02:02:45 |   scores: /tmp/ragfas_eval_8y94hgsg/score.txt
+2026-12-04 02:02:45 |   person: /tmp/ragfas_eval_8y94hgsg/score_person.txt
+2026-12-04 02:02:45 | [EPOCH 43] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 02:13:38 | [EPOCH 44] TRAIN LOSSES: cls=0.000557 | adv=0.084535 | self=0.003360 | total=0.088452
+2026-12-04 02:15:11 | [EPOCH 44][test][Frame ] ACC=0.8992 HTER=0.1024 AUC=0.9611 ERR=0.1024 TPR=0.8944
+2026-12-04 02:15:11 | [EPOCH 44][test][Person] ACC=0.9150 HTER=0.0789 AUC=0.9697 ERR=0.0789 TPR=0.9333
+2026-12-04 02:15:11 |   scores: /tmp/ragfas_eval_zsdlsrr8/score.txt
+2026-12-04 02:15:11 |   person: /tmp/ragfas_eval_zsdlsrr8/score_person.txt
+2026-12-04 02:15:11 | [EPOCH 44] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 02:26:06 | [EPOCH 45] TRAIN LOSSES: cls=0.000484 | adv=0.084877 | self=0.002896 | total=0.088258
+2026-12-04 02:27:38 | [EPOCH 45][test][Frame ] ACC=0.9195 HTER=0.0913 AUC=0.9646 ERR=0.0913 TPR=0.8879
+2026-12-04 02:27:38 | [EPOCH 45][test][Person] ACC=0.9150 HTER=0.0767 AUC=0.9741 ERR=0.0767 TPR=0.9400
+2026-12-04 02:27:38 |   scores: /tmp/ragfas_eval_3v3d21fi/score.txt
+2026-12-04 02:27:38 |   person: /tmp/ragfas_eval_3v3d21fi/score_person.txt
+2026-12-04 02:27:38 | [EPOCH 45] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 02:38:33 | [EPOCH 46] TRAIN LOSSES: cls=0.000616 | adv=0.084099 | self=0.002844 | total=0.087559
+2026-12-04 02:40:05 | [EPOCH 46][test][Frame ] ACC=0.8237 HTER=0.1599 AUC=0.9179 ERR=0.1599 TPR=0.8720
+2026-12-04 02:40:05 | [EPOCH 46][test][Person] ACC=0.8650 HTER=0.1344 AUC=0.9318 ERR=0.1344 TPR=0.8667
+2026-12-04 02:40:05 |   scores: /tmp/ragfas_eval_8jqedom7/score.txt
+2026-12-04 02:40:05 |   person: /tmp/ragfas_eval_8jqedom7/score_person.txt
+2026-12-04 02:40:05 | [EPOCH 46] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 02:50:57 | [EPOCH 47] TRAIN LOSSES: cls=0.000814 | adv=0.083806 | self=0.002555 | total=0.087175
+2026-12-04 02:52:29 | [EPOCH 47][test][Frame ] ACC=0.8163 HTER=0.2058 AUC=0.8874 ERR=0.2058 TPR=0.7513
+2026-12-04 02:52:29 | [EPOCH 47][test][Person] ACC=0.8417 HTER=0.2033 AUC=0.8881 ERR=0.2033 TPR=0.7067
+2026-12-04 02:52:29 |   scores: /tmp/ragfas_eval_f82jgwiv/score.txt
+2026-12-04 02:52:29 |   person: /tmp/ragfas_eval_f82jgwiv/score_person.txt
+2026-12-04 02:52:29 | [EPOCH 47] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 03:03:28 | [EPOCH 48] TRAIN LOSSES: cls=0.000485 | adv=0.084898 | self=0.003516 | total=0.088899
+2026-12-04 03:05:01 | [EPOCH 48][test][Frame ] ACC=0.8526 HTER=0.1486 AUC=0.9297 ERR=0.1486 TPR=0.8491
+2026-12-04 03:05:01 | [EPOCH 48][test][Person] ACC=0.8800 HTER=0.1200 AUC=0.9393 ERR=0.1200 TPR=0.8800
+2026-12-04 03:05:01 |   scores: /tmp/ragfas_eval_v3xpd_yd/score.txt
+2026-12-04 03:05:01 |   person: /tmp/ragfas_eval_v3xpd_yd/score_person.txt
+2026-12-04 03:05:01 | [EPOCH 48] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 03:15:57 | [EPOCH 49] TRAIN LOSSES: cls=0.000283 | adv=0.084840 | self=0.003401 | total=0.088523
+2026-12-04 03:17:29 | [EPOCH 49][test][Frame ] ACC=0.8428 HTER=0.1403 AUC=0.9325 ERR=0.1403 TPR=0.8922
+2026-12-04 03:17:29 | [EPOCH 49][test][Person] ACC=0.8683 HTER=0.1100 AUC=0.9559 ERR=0.1100 TPR=0.9333
+2026-12-04 03:17:29 |   scores: /tmp/ragfas_eval_gn9ruvp7/score.txt
+2026-12-04 03:17:29 |   person: /tmp/ragfas_eval_gn9ruvp7/score_person.txt
+2026-12-04 03:17:29 | [EPOCH 49] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 03:28:23 | [EPOCH 50] TRAIN LOSSES: cls=0.000838 | adv=0.085104 | self=0.002795 | total=0.088737
+2026-12-04 03:29:56 | [EPOCH 50][test][Frame ] ACC=0.9137 HTER=0.1004 AUC=0.9656 ERR=0.1004 TPR=0.8723
+2026-12-04 03:29:56 | [EPOCH 50][test][Person] ACC=0.9367 HTER=0.0578 AUC=0.9821 ERR=0.0578 TPR=0.9533
+2026-12-04 03:29:56 |   scores: /tmp/ragfas_eval_v_fb2b3u/score.txt
+2026-12-04 03:29:56 |   person: /tmp/ragfas_eval_v_fb2b3u/score_person.txt
+2026-12-04 03:29:56 | [EPOCH 50] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 03:40:51 | [EPOCH 51] TRAIN LOSSES: cls=0.000494 | adv=0.084855 | self=0.002524 | total=0.087873
+2026-12-04 03:42:23 | [EPOCH 51][test][Frame ] ACC=0.9419 HTER=0.0664 AUC=0.9778 ERR=0.0664 TPR=0.9176
+2026-12-04 03:42:23 | [EPOCH 51][test][Person] ACC=0.9400 HTER=0.0556 AUC=0.9844 ERR=0.0556 TPR=0.9533
+2026-12-04 03:42:23 |   scores: /tmp/ragfas_eval_yh3cyo37/score.txt
+2026-12-04 03:42:23 |   person: /tmp/ragfas_eval_yh3cyo37/score_person.txt
+2026-12-04 03:42:23 | [EPOCH 51] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 03:53:17 | [EPOCH 52] TRAIN LOSSES: cls=0.000580 | adv=0.085090 | self=0.002951 | total=0.088620
+2026-12-04 03:54:49 | [EPOCH 52][test][Frame ] ACC=0.8723 HTER=0.1599 AUC=0.9075 ERR=0.1599 TPR=0.7777
+2026-12-04 03:54:49 | [EPOCH 52][test][Person] ACC=0.8383 HTER=0.1544 AUC=0.9193 ERR=0.1544 TPR=0.8600
+2026-12-04 03:54:49 |   scores: /tmp/ragfas_eval_64bykjvg/score.txt
+2026-12-04 03:54:49 |   person: /tmp/ragfas_eval_64bykjvg/score_person.txt
+2026-12-04 03:54:49 | [EPOCH 52] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 04:05:45 | [EPOCH 53] TRAIN LOSSES: cls=0.000262 | adv=0.084660 | self=0.002449 | total=0.087371
+2026-12-04 04:07:18 | [EPOCH 53][test][Frame ] ACC=0.8630 HTER=0.1493 AUC=0.9154 ERR=0.1493 TPR=0.8269
+2026-12-04 04:07:18 | [EPOCH 53][test][Person] ACC=0.8700 HTER=0.1356 AUC=0.9287 ERR=0.1356 TPR=0.8533
+2026-12-04 04:07:18 |   scores: /tmp/ragfas_eval_no6pav9t/score.txt
+2026-12-04 04:07:18 |   person: /tmp/ragfas_eval_no6pav9t/score_person.txt
+2026-12-04 04:07:18 | [EPOCH 53] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 04:18:14 | [EPOCH 54] TRAIN LOSSES: cls=0.000567 | adv=0.085292 | self=0.002458 | total=0.088317
+2026-12-04 04:19:46 | [EPOCH 54][test][Frame ] ACC=0.8108 HTER=0.1844 AUC=0.8990 ERR=0.1844 TPR=0.8248
+2026-12-04 04:19:46 | [EPOCH 54][test][Person] ACC=0.7967 HTER=0.1778 AUC=0.9014 ERR=0.1778 TPR=0.8733
+2026-12-04 04:19:46 |   scores: /tmp/ragfas_eval__r__fbwy/score.txt
+2026-12-04 04:19:46 |   person: /tmp/ragfas_eval__r__fbwy/score_person.txt
+2026-12-04 04:19:46 | [EPOCH 54] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 04:30:40 | [EPOCH 55] TRAIN LOSSES: cls=0.000500 | adv=0.085361 | self=0.002139 | total=0.087999
+2026-12-04 04:32:13 | [EPOCH 55][test][Frame ] ACC=0.9107 HTER=0.0951 AUC=0.9632 ERR=0.0951 TPR=0.8937
+2026-12-04 04:32:13 | [EPOCH 55][test][Person] ACC=0.9450 HTER=0.0633 AUC=0.9790 ERR=0.0633 TPR=0.9200
+2026-12-04 04:32:13 |   scores: /tmp/ragfas_eval_dk0hawt8/score.txt
+2026-12-04 04:32:13 |   person: /tmp/ragfas_eval_dk0hawt8/score_person.txt
+2026-12-04 04:32:13 | [EPOCH 55] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 04:43:07 | [EPOCH 56] TRAIN LOSSES: cls=0.000563 | adv=0.084233 | self=0.002927 | total=0.087723
+2026-12-04 04:44:40 | [EPOCH 56][test][Frame ] ACC=0.8863 HTER=0.1238 AUC=0.9484 ERR=0.1238 TPR=0.8567
+2026-12-04 04:44:40 | [EPOCH 56][test][Person] ACC=0.8883 HTER=0.1078 AUC=0.9606 ERR=0.1078 TPR=0.9000
+2026-12-04 04:44:40 |   scores: /tmp/ragfas_eval_strejw95/score.txt
+2026-12-04 04:44:40 |   person: /tmp/ragfas_eval_strejw95/score_person.txt
+2026-12-04 04:44:40 | [EPOCH 56] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 04:55:36 | [EPOCH 57] TRAIN LOSSES: cls=0.000503 | adv=0.085271 | self=0.002531 | total=0.088305
+2026-12-04 04:57:09 | [EPOCH 57][test][Frame ] ACC=0.8733 HTER=0.1265 AUC=0.9365 ERR=0.1265 TPR=0.8738
+2026-12-04 04:57:09 | [EPOCH 57][test][Person] ACC=0.9017 HTER=0.1033 AUC=0.9521 ERR=0.1033 TPR=0.8867
+2026-12-04 04:57:09 |   scores: /tmp/ragfas_eval_ig9gqql8/score.txt
+2026-12-04 04:57:09 |   person: /tmp/ragfas_eval_ig9gqql8/score_person.txt
+2026-12-04 04:57:09 | [EPOCH 57] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 05:08:05 | [EPOCH 58] TRAIN LOSSES: cls=0.000442 | adv=0.085473 | self=0.002331 | total=0.088246
+2026-12-04 05:09:38 | [EPOCH 58][test][Frame ] ACC=0.8536 HTER=0.1544 AUC=0.9254 ERR=0.1544 TPR=0.8300
+2026-12-04 05:09:38 | [EPOCH 58][test][Person] ACC=0.8317 HTER=0.1344 AUC=0.9406 ERR=0.1344 TPR=0.9333
+2026-12-04 05:09:38 |   scores: /tmp/ragfas_eval_0m8o84v1/score.txt
+2026-12-04 05:09:38 |   person: /tmp/ragfas_eval_0m8o84v1/score_person.txt
+2026-12-04 05:09:38 | [EPOCH 58] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 05:20:47 | [EPOCH 59] TRAIN LOSSES: cls=0.000464 | adv=0.085933 | self=0.001887 | total=0.088284
+2026-12-04 05:22:21 | [EPOCH 59][test][Frame ] ACC=0.7946 HTER=0.1911 AUC=0.8860 ERR=0.1911 TPR=0.8365
+2026-12-04 05:22:21 | [EPOCH 59][test][Person] ACC=0.8367 HTER=0.1578 AUC=0.9069 ERR=0.1578 TPR=0.8533
+2026-12-04 05:22:21 |   scores: /tmp/ragfas_eval_tl976mi6/score.txt
+2026-12-04 05:22:21 |   person: /tmp/ragfas_eval_tl976mi6/score_person.txt
+2026-12-04 05:22:21 | [EPOCH 59] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 05:33:25 | [EPOCH 60] TRAIN LOSSES: cls=0.000455 | adv=0.085184 | self=0.002472 | total=0.088111
+2026-12-04 05:34:59 | [EPOCH 60][test][Frame ] ACC=0.8871 HTER=0.1110 AUC=0.9502 ERR=0.1110 TPR=0.8926
+2026-12-04 05:34:59 | [EPOCH 60][test][Person] ACC=0.9083 HTER=0.0744 AUC=0.9683 ERR=0.0744 TPR=0.9600
+2026-12-04 05:34:59 |   scores: /tmp/ragfas_eval_4ibls1lg/score.txt
+2026-12-04 05:34:59 |   person: /tmp/ragfas_eval_4ibls1lg/score_person.txt
+2026-12-04 05:34:59 | [EPOCH 60] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 05:45:59 | [EPOCH 61] TRAIN LOSSES: cls=0.000546 | adv=0.085597 | self=0.002627 | total=0.088771
+2026-12-04 05:47:33 | [EPOCH 61][test][Frame ] ACC=0.9034 HTER=0.1101 AUC=0.9476 ERR=0.1101 TPR=0.8638
+2026-12-04 05:47:33 | [EPOCH 61][test][Person] ACC=0.9050 HTER=0.1144 AUC=0.9530 ERR=0.1144 TPR=0.8467
+2026-12-04 05:47:33 |   scores: /tmp/ragfas_eval_cdfna6y6/score.txt
+2026-12-04 05:47:33 |   person: /tmp/ragfas_eval_cdfna6y6/score_person.txt
+2026-12-04 05:47:33 | [EPOCH 61] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 05:58:43 | [EPOCH 62] TRAIN LOSSES: cls=0.000313 | adv=0.085206 | self=0.002349 | total=0.087868
+2026-12-04 06:00:17 | [EPOCH 62][test][Frame ] ACC=0.9294 HTER=0.0846 AUC=0.9741 ERR=0.0846 TPR=0.8883
+2026-12-04 06:00:17 | [EPOCH 62][test][Person] ACC=0.9383 HTER=0.0567 AUC=0.9849 ERR=0.0567 TPR=0.9533
+2026-12-04 06:00:17 |   scores: /tmp/ragfas_eval_u2xrzjjx/score.txt
+2026-12-04 06:00:17 |   person: /tmp/ragfas_eval_u2xrzjjx/score_person.txt
+2026-12-04 06:00:17 | [EPOCH 62] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 06:11:49 | [EPOCH 63] TRAIN LOSSES: cls=0.000455 | adv=0.085983 | self=0.001607 | total=0.088045
+2026-12-04 06:13:24 | [EPOCH 63][test][Frame ] ACC=0.8702 HTER=0.1418 AUC=0.9300 ERR=0.1418 TPR=0.8348
+2026-12-04 06:13:24 | [EPOCH 63][test][Person] ACC=0.8867 HTER=0.1133 AUC=0.9436 ERR=0.1133 TPR=0.8867
+2026-12-04 06:13:24 |   scores: /tmp/ragfas_eval_l2tbxv25/score.txt
+2026-12-04 06:13:24 |   person: /tmp/ragfas_eval_l2tbxv25/score_person.txt
+2026-12-04 06:13:24 | [EPOCH 63] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 06:24:24 | [EPOCH 64] TRAIN LOSSES: cls=0.000375 | adv=0.085680 | self=0.001740 | total=0.087795
+2026-12-04 06:25:57 | [EPOCH 64][test][Frame ] ACC=0.9212 HTER=0.0981 AUC=0.9632 ERR=0.0981 TPR=0.8644
+2026-12-04 06:25:57 | [EPOCH 64][test][Person] ACC=0.9433 HTER=0.0689 AUC=0.9745 ERR=0.0689 TPR=0.9067
+2026-12-04 06:25:57 |   scores: /tmp/ragfas_eval_8p3nl6vl/score.txt
+2026-12-04 06:25:57 |   person: /tmp/ragfas_eval_8p3nl6vl/score_person.txt
+2026-12-04 06:25:57 | [EPOCH 64] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 06:36:56 | [EPOCH 65] TRAIN LOSSES: cls=0.000425 | adv=0.085823 | self=0.001909 | total=0.088157
+2026-12-04 06:38:29 | [EPOCH 65][test][Frame ] ACC=0.9074 HTER=0.1032 AUC=0.9604 ERR=0.1032 TPR=0.8762
+2026-12-04 06:38:29 | [EPOCH 65][test][Person] ACC=0.9117 HTER=0.0744 AUC=0.9705 ERR=0.0744 TPR=0.9533
+2026-12-04 06:38:29 |   scores: /tmp/ragfas_eval_844ctpa8/score.txt
+2026-12-04 06:38:29 |   person: /tmp/ragfas_eval_844ctpa8/score_person.txt
+2026-12-04 06:38:29 | [EPOCH 65] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 06:49:29 | [EPOCH 66] TRAIN LOSSES: cls=0.000433 | adv=0.086085 | self=0.002098 | total=0.088616
+2026-12-04 06:51:03 | [EPOCH 66][test][Frame ] ACC=0.9255 HTER=0.0883 AUC=0.9685 ERR=0.0883 TPR=0.8851
+2026-12-04 06:51:03 | [EPOCH 66][test][Person] ACC=0.9433 HTER=0.0600 AUC=0.9796 ERR=0.0600 TPR=0.9333
+2026-12-04 06:51:03 |   scores: /tmp/ragfas_eval_c2p4rw2y/score.txt
+2026-12-04 06:51:03 |   person: /tmp/ragfas_eval_c2p4rw2y/score_person.txt
+2026-12-04 06:51:03 | [EPOCH 66] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 07:01:59 | [EPOCH 67] TRAIN LOSSES: cls=0.000648 | adv=0.085238 | self=0.001994 | total=0.087880
+2026-12-04 07:03:32 | [EPOCH 67][test][Frame ] ACC=0.8791 HTER=0.1433 AUC=0.9280 ERR=0.1433 TPR=0.8133
+2026-12-04 07:03:32 | [EPOCH 67][test][Person] ACC=0.8717 HTER=0.1189 AUC=0.9443 ERR=0.1189 TPR=0.9000
+2026-12-04 07:03:32 |   scores: /tmp/ragfas_eval_6y1g0tmg/score.txt
+2026-12-04 07:03:32 |   person: /tmp/ragfas_eval_6y1g0tmg/score_person.txt
+2026-12-04 07:03:32 | [EPOCH 67] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 07:14:32 | [EPOCH 68] TRAIN LOSSES: cls=0.000440 | adv=0.086077 | self=0.001605 | total=0.088121
+2026-12-04 07:16:07 | [EPOCH 68][test][Frame ] ACC=0.8581 HTER=0.1392 AUC=0.9277 ERR=0.1392 TPR=0.8660
+2026-12-04 07:16:07 | [EPOCH 68][test][Person] ACC=0.8800 HTER=0.1089 AUC=0.9443 ERR=0.1089 TPR=0.9133
+2026-12-04 07:16:07 |   scores: /tmp/ragfas_eval_h7t15ekv/score.txt
+2026-12-04 07:16:07 |   person: /tmp/ragfas_eval_h7t15ekv/score_person.txt
+2026-12-04 07:16:07 | [EPOCH 68] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 07:27:06 | [EPOCH 69] TRAIN LOSSES: cls=0.000298 | adv=0.085664 | self=0.001931 | total=0.087893
+2026-12-04 07:28:40 | [EPOCH 69][test][Frame ] ACC=0.8863 HTER=0.1340 AUC=0.9387 ERR=0.1340 TPR=0.8267
+2026-12-04 07:28:40 | [EPOCH 69][test][Person] ACC=0.8883 HTER=0.1122 AUC=0.9543 ERR=0.1122 TPR=0.8867
+2026-12-04 07:28:40 |   scores: /tmp/ragfas_eval_cw3lged3/score.txt
+2026-12-04 07:28:40 |   person: /tmp/ragfas_eval_cw3lged3/score_person.txt
+2026-12-04 07:28:40 | [EPOCH 69] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 07:39:40 | [EPOCH 70] TRAIN LOSSES: cls=0.000616 | adv=0.085408 | self=0.001782 | total=0.087807
+2026-12-04 07:41:15 | [EPOCH 70][test][Frame ] ACC=0.8526 HTER=0.1563 AUC=0.9185 ERR=0.1563 TPR=0.8265
+2026-12-04 07:41:15 | [EPOCH 70][test][Person] ACC=0.8867 HTER=0.1244 AUC=0.9395 ERR=0.1244 TPR=0.8533
+2026-12-04 07:41:15 |   scores: /tmp/ragfas_eval_4any7c8i/score.txt
+2026-12-04 07:41:15 |   person: /tmp/ragfas_eval_4any7c8i/score_person.txt
+2026-12-04 07:41:15 | [EPOCH 70] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 07:52:20 | [EPOCH 71] TRAIN LOSSES: cls=0.000334 | adv=0.085822 | self=0.001934 | total=0.088090
+2026-12-04 07:53:58 | [EPOCH 71][test][Frame ] ACC=0.8816 HTER=0.1151 AUC=0.9525 ERR=0.1151 TPR=0.8911
+2026-12-04 07:53:58 | [EPOCH 71][test][Person] ACC=0.8950 HTER=0.0833 AUC=0.9627 ERR=0.0833 TPR=0.9600
+2026-12-04 07:53:58 |   scores: /tmp/ragfas_eval_58vamw3r/score.txt
+2026-12-04 07:53:58 |   person: /tmp/ragfas_eval_58vamw3r/score_person.txt
+2026-12-04 07:53:58 | [EPOCH 71] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 08:05:31 | [EPOCH 72] TRAIN LOSSES: cls=0.000391 | adv=0.085695 | self=0.001976 | total=0.088062
+2026-12-04 08:07:08 | [EPOCH 72][test][Frame ] ACC=0.9111 HTER=0.1093 AUC=0.9501 ERR=0.1093 TPR=0.8514
+2026-12-04 08:07:08 | [EPOCH 72][test][Person] ACC=0.9350 HTER=0.0678 AUC=0.9668 ERR=0.0678 TPR=0.9267
+2026-12-04 08:07:08 |   scores: /tmp/ragfas_eval_9ho1hxkj/score.txt
+2026-12-04 08:07:08 |   person: /tmp/ragfas_eval_9ho1hxkj/score_person.txt
+2026-12-04 08:07:08 | [EPOCH 72] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 08:18:20 | [EPOCH 73] TRAIN LOSSES: cls=0.000333 | adv=0.086276 | self=0.001715 | total=0.088324
+2026-12-04 08:19:54 | [EPOCH 73][test][Frame ] ACC=0.7869 HTER=0.1879 AUC=0.8910 ERR=0.1879 TPR=0.8610
+2026-12-04 08:19:54 | [EPOCH 73][test][Person] ACC=0.7983 HTER=0.1589 AUC=0.9003 ERR=0.1589 TPR=0.9267
+2026-12-04 08:19:54 |   scores: /tmp/ragfas_eval__66qz7mm/score.txt
+2026-12-04 08:19:54 |   person: /tmp/ragfas_eval__66qz7mm/score_person.txt
+2026-12-04 08:19:54 | [EPOCH 73] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 08:31:03 | [EPOCH 74] TRAIN LOSSES: cls=0.000449 | adv=0.086197 | self=0.001434 | total=0.088080
+2026-12-04 08:32:39 | [EPOCH 74][test][Frame ] ACC=0.8980 HTER=0.1151 AUC=0.9468 ERR=0.1151 TPR=0.8595
+2026-12-04 08:32:39 | [EPOCH 74][test][Person] ACC=0.9300 HTER=0.0756 AUC=0.9674 ERR=0.0756 TPR=0.9133
+2026-12-04 08:32:39 |   scores: /tmp/ragfas_eval_erm_l8zu/score.txt
+2026-12-04 08:32:39 |   person: /tmp/ragfas_eval_erm_l8zu/score_person.txt
+2026-12-04 08:32:39 | [EPOCH 74] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 08:43:51 | [EPOCH 75] TRAIN LOSSES: cls=0.000280 | adv=0.087013 | self=0.001983 | total=0.089277
+2026-12-04 08:45:26 | [EPOCH 75][test][Frame ] ACC=0.8900 HTER=0.1029 AUC=0.9577 ERR=0.1029 TPR=0.9109
+2026-12-04 08:45:26 | [EPOCH 75][test][Person] ACC=0.9083 HTER=0.0767 AUC=0.9707 ERR=0.0767 TPR=0.9533
+2026-12-04 08:45:26 |   scores: /tmp/ragfas_eval_y8gt0c_a/score.txt
+2026-12-04 08:45:26 |   person: /tmp/ragfas_eval_y8gt0c_a/score_person.txt
+2026-12-04 08:45:27 | [EPOCH 75] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 08:56:38 | [EPOCH 76] TRAIN LOSSES: cls=0.000209 | adv=0.086276 | self=0.001580 | total=0.088065
+2026-12-04 08:58:13 | [EPOCH 76][test][Frame ] ACC=0.8900 HTER=0.1167 AUC=0.9516 ERR=0.1167 TPR=0.8705
+2026-12-04 08:58:13 | [EPOCH 76][test][Person] ACC=0.9050 HTER=0.0811 AUC=0.9666 ERR=0.0811 TPR=0.9467
+2026-12-04 08:58:13 |   scores: /tmp/ragfas_eval_fvsusm7m/score.txt
+2026-12-04 08:58:13 |   person: /tmp/ragfas_eval_fvsusm7m/score_person.txt
+2026-12-04 08:58:13 | [EPOCH 76] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 09:09:32 | [EPOCH 77] TRAIN LOSSES: cls=0.000322 | adv=0.086331 | self=0.001777 | total=0.088430
+2026-12-04 09:11:07 | [EPOCH 77][test][Frame ] ACC=0.8778 HTER=0.1271 AUC=0.9385 ERR=0.1271 TPR=0.8634
+2026-12-04 09:11:07 | [EPOCH 77][test][Person] ACC=0.8867 HTER=0.0933 AUC=0.9511 ERR=0.0933 TPR=0.9467
+2026-12-04 09:11:07 |   scores: /tmp/ragfas_eval_dfipyzhz/score.txt
+2026-12-04 09:11:07 |   person: /tmp/ragfas_eval_dfipyzhz/score_person.txt
+2026-12-04 09:11:07 | [EPOCH 77] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 09:22:27 | [EPOCH 78] TRAIN LOSSES: cls=0.000328 | adv=0.086003 | self=0.001655 | total=0.087986
+2026-12-04 09:24:02 | [EPOCH 78][test][Frame ] ACC=0.8920 HTER=0.1171 AUC=0.9420 ERR=0.1171 TPR=0.8653
+2026-12-04 09:24:02 | [EPOCH 78][test][Person] ACC=0.8967 HTER=0.0978 AUC=0.9544 ERR=0.0978 TPR=0.9133
+2026-12-04 09:24:02 |   scores: /tmp/ragfas_eval_b4x98lkw/score.txt
+2026-12-04 09:24:02 |   person: /tmp/ragfas_eval_b4x98lkw/score_person.txt
+2026-12-04 09:24:02 | [EPOCH 78] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 09:35:46 | [EPOCH 79] TRAIN LOSSES: cls=0.000414 | adv=0.086031 | self=0.001432 | total=0.087877
+2026-12-04 09:37:29 | [EPOCH 79][test][Frame ] ACC=0.9244 HTER=0.0798 AUC=0.9779 ERR=0.0798 TPR=0.9120
+2026-12-04 09:37:29 | [EPOCH 79][test][Person] ACC=0.9533 HTER=0.0489 AUC=0.9854 ERR=0.0489 TPR=0.9467
+2026-12-04 09:37:29 |   scores: /tmp/ragfas_eval_g7wcdc1m/score.txt
+2026-12-04 09:37:29 |   person: /tmp/ragfas_eval_g7wcdc1m/score_person.txt
+2026-12-04 09:37:29 | [EPOCH 79] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 09:49:14 | [EPOCH 80] TRAIN LOSSES: cls=0.000234 | adv=0.086188 | self=0.001378 | total=0.087800
+2026-12-04 09:50:52 | [EPOCH 80][test][Frame ] ACC=0.8767 HTER=0.1177 AUC=0.9453 ERR=0.1177 TPR=0.8929
+2026-12-04 09:50:52 | [EPOCH 80][test][Person] ACC=0.9083 HTER=0.0767 AUC=0.9618 ERR=0.0767 TPR=0.9533
+2026-12-04 09:50:52 |   scores: /tmp/ragfas_eval_obvezy8d/score.txt
+2026-12-04 09:50:52 |   person: /tmp/ragfas_eval_obvezy8d/score_person.txt
+2026-12-04 09:50:52 | [EPOCH 80] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 10:02:18 | [EPOCH 81] TRAIN LOSSES: cls=0.000358 | adv=0.086400 | self=0.001187 | total=0.087946
+2026-12-04 10:03:56 | [EPOCH 81][test][Frame ] ACC=0.9096 HTER=0.0993 AUC=0.9616 ERR=0.0993 TPR=0.8837
+2026-12-04 10:03:56 | [EPOCH 81][test][Person] ACC=0.9267 HTER=0.0711 AUC=0.9728 ERR=0.0711 TPR=0.9333
+2026-12-04 10:03:56 |   scores: /tmp/ragfas_eval_bsqkgkyw/score.txt
+2026-12-04 10:03:56 |   person: /tmp/ragfas_eval_bsqkgkyw/score_person.txt
+2026-12-04 10:03:56 | [EPOCH 81] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 10:15:19 | [EPOCH 82] TRAIN LOSSES: cls=0.000208 | adv=0.086270 | self=0.001780 | total=0.088259
+2026-12-04 10:16:55 | [EPOCH 82][test][Frame ] ACC=0.8978 HTER=0.1028 AUC=0.9566 ERR=0.1028 TPR=0.8959
+2026-12-04 10:16:55 | [EPOCH 82][test][Person] ACC=0.9217 HTER=0.0767 AUC=0.9693 ERR=0.0767 TPR=0.9267
+2026-12-04 10:16:55 |   scores: /tmp/ragfas_eval_pk0jrwrc/score.txt
+2026-12-04 10:16:55 |   person: /tmp/ragfas_eval_pk0jrwrc/score_person.txt
+2026-12-04 10:16:55 | [EPOCH 82] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 10:28:06 | [EPOCH 83] TRAIN LOSSES: cls=0.000315 | adv=0.086671 | self=0.001348 | total=0.088335
+2026-12-04 10:29:41 | [EPOCH 83][test][Frame ] ACC=0.8789 HTER=0.1431 AUC=0.9249 ERR=0.1431 TPR=0.8144
+2026-12-04 10:29:41 | [EPOCH 83][test][Person] ACC=0.8817 HTER=0.1167 AUC=0.9493 ERR=0.1167 TPR=0.8867
+2026-12-04 10:29:41 |   scores: /tmp/ragfas_eval_xqe3km_v/score.txt
+2026-12-04 10:29:41 |   person: /tmp/ragfas_eval_xqe3km_v/score_person.txt
+2026-12-04 10:29:41 | [EPOCH 83] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 10:40:54 | [EPOCH 84] TRAIN LOSSES: cls=0.000278 | adv=0.086796 | self=0.001348 | total=0.088422
+2026-12-04 10:42:29 | [EPOCH 84][test][Frame ] ACC=0.8898 HTER=0.1103 AUC=0.9464 ERR=0.1103 TPR=0.8896
+2026-12-04 10:42:29 | [EPOCH 84][test][Person] ACC=0.9267 HTER=0.0800 AUC=0.9625 ERR=0.0800 TPR=0.9067
+2026-12-04 10:42:29 |   scores: /tmp/ragfas_eval_bble6fzf/score.txt
+2026-12-04 10:42:29 |   person: /tmp/ragfas_eval_bble6fzf/score_person.txt
+2026-12-04 10:42:29 | [EPOCH 84] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 10:53:43 | [EPOCH 85] TRAIN LOSSES: cls=0.000303 | adv=0.086351 | self=0.001079 | total=0.087734
+2026-12-04 10:55:18 | [EPOCH 85][test][Frame ] ACC=0.9111 HTER=0.1019 AUC=0.9494 ERR=0.1019 TPR=0.8729
+2026-12-04 10:55:18 | [EPOCH 85][test][Person] ACC=0.9250 HTER=0.0722 AUC=0.9660 ERR=0.0722 TPR=0.9333
+2026-12-04 10:55:18 |   scores: /tmp/ragfas_eval_6cp_0nhj/score.txt
+2026-12-04 10:55:18 |   person: /tmp/ragfas_eval_6cp_0nhj/score_person.txt
+2026-12-04 10:55:19 | [EPOCH 85] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 11:06:34 | [EPOCH 86] TRAIN LOSSES: cls=0.000261 | adv=0.085623 | self=0.001725 | total=0.087609
+2026-12-04 11:08:10 | [EPOCH 86][test][Frame ] ACC=0.8556 HTER=0.1375 AUC=0.9339 ERR=0.1375 TPR=0.8757
+2026-12-04 11:08:10 | [EPOCH 86][test][Person] ACC=0.9133 HTER=0.0956 AUC=0.9539 ERR=0.0956 TPR=0.8867
+2026-12-04 11:08:10 |   scores: /tmp/ragfas_eval_851d5uda/score.txt
+2026-12-04 11:08:10 |   person: /tmp/ragfas_eval_851d5uda/score_person.txt
+2026-12-04 11:08:10 | [EPOCH 86] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 11:19:27 | [EPOCH 87] TRAIN LOSSES: cls=0.000255 | adv=0.086710 | self=0.001134 | total=0.088098
+2026-12-04 11:21:02 | [EPOCH 87][test][Frame ] ACC=0.9138 HTER=0.0909 AUC=0.9692 ERR=0.0909 TPR=0.9000
+2026-12-04 11:21:02 | [EPOCH 87][test][Person] ACC=0.9167 HTER=0.0667 AUC=0.9812 ERR=0.0667 TPR=0.9667
+2026-12-04 11:21:02 |   scores: /tmp/ragfas_eval_4se2qo_t/score.txt
+2026-12-04 11:21:02 |   person: /tmp/ragfas_eval_4se2qo_t/score_person.txt
+2026-12-04 11:21:02 | [EPOCH 87] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 11:32:18 | [EPOCH 88] TRAIN LOSSES: cls=0.000182 | adv=0.086858 | self=0.001080 | total=0.088119
+2026-12-04 11:33:52 | [EPOCH 88][test][Frame ] ACC=0.8692 HTER=0.1215 AUC=0.9502 ERR=0.1215 TPR=0.8965
+2026-12-04 11:33:52 | [EPOCH 88][test][Person] ACC=0.8750 HTER=0.1122 AUC=0.9564 ERR=0.1122 TPR=0.9133
+2026-12-04 11:33:52 |   scores: /tmp/ragfas_eval_mu5vebgz/score.txt
+2026-12-04 11:33:52 |   person: /tmp/ragfas_eval_mu5vebgz/score_person.txt
+2026-12-04 11:33:52 | [EPOCH 88] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 11:45:10 | [EPOCH 89] TRAIN LOSSES: cls=0.000431 | adv=0.086824 | self=0.001081 | total=0.088337
+2026-12-04 11:46:46 | [EPOCH 89][test][Frame ] ACC=0.8289 HTER=0.1654 AUC=0.9022 ERR=0.1654 TPR=0.8456
+2026-12-04 11:46:46 | [EPOCH 89][test][Person] ACC=0.8067 HTER=0.1533 AUC=0.9083 ERR=0.1533 TPR=0.9267
+2026-12-04 11:46:46 |   scores: /tmp/ragfas_eval_86z2vd2b/score.txt
+2026-12-04 11:46:46 |   person: /tmp/ragfas_eval_86z2vd2b/score_person.txt
+2026-12-04 11:46:46 | [EPOCH 89] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 11:58:05 | [EPOCH 90] TRAIN LOSSES: cls=0.000137 | adv=0.086592 | self=0.001413 | total=0.088142
+2026-12-04 11:59:40 | [EPOCH 90][test][Frame ] ACC=0.9057 HTER=0.1007 AUC=0.9573 ERR=0.1007 TPR=0.8868
+2026-12-04 11:59:40 | [EPOCH 90][test][Person] ACC=0.9383 HTER=0.0656 AUC=0.9709 ERR=0.0656 TPR=0.9267
+2026-12-04 11:59:40 |   scores: /tmp/ragfas_eval_iwwwfu81/score.txt
+2026-12-04 11:59:40 |   person: /tmp/ragfas_eval_iwwwfu81/score_person.txt
+2026-12-04 11:59:40 | [EPOCH 90] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 12:10:59 | [EPOCH 91] TRAIN LOSSES: cls=0.000313 | adv=0.086466 | self=0.001109 | total=0.087888
+2026-12-04 12:12:35 | [EPOCH 91][test][Frame ] ACC=0.9143 HTER=0.0873 AUC=0.9574 ERR=0.0873 TPR=0.9094
+2026-12-04 12:12:35 | [EPOCH 91][test][Person] ACC=0.9367 HTER=0.0667 AUC=0.9713 ERR=0.0667 TPR=0.9267
+2026-12-04 12:12:35 |   scores: /tmp/ragfas_eval_2l85b8u8/score.txt
+2026-12-04 12:12:35 |   person: /tmp/ragfas_eval_2l85b8u8/score_person.txt
+2026-12-04 12:12:35 | [EPOCH 91] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 12:23:55 | [EPOCH 92] TRAIN LOSSES: cls=0.000316 | adv=0.086815 | self=0.001272 | total=0.088404
+2026-12-04 12:25:30 | [EPOCH 92][test][Frame ] ACC=0.9165 HTER=0.0994 AUC=0.9561 ERR=0.0994 TPR=0.8697
+2026-12-04 12:25:30 | [EPOCH 92][test][Person] ACC=0.9383 HTER=0.0722 AUC=0.9729 ERR=0.0722 TPR=0.9067
+2026-12-04 12:25:30 |   scores: /tmp/ragfas_eval_5i7o1zg2/score.txt
+2026-12-04 12:25:30 |   person: /tmp/ragfas_eval_5i7o1zg2/score_person.txt
+2026-12-04 12:25:30 | [EPOCH 92] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 12:36:46 | [EPOCH 93] TRAIN LOSSES: cls=0.000229 | adv=0.086742 | self=0.001341 | total=0.088312
+2026-12-04 12:38:21 | [EPOCH 93][test][Frame ] ACC=0.8346 HTER=0.1792 AUC=0.8863 ERR=0.1792 TPR=0.7942
+2026-12-04 12:38:21 | [EPOCH 93][test][Person] ACC=0.8617 HTER=0.1678 AUC=0.9036 ERR=0.1678 TPR=0.7733
+2026-12-04 12:38:21 |   scores: /tmp/ragfas_eval_yfekrdqv/score.txt
+2026-12-04 12:38:21 |   person: /tmp/ragfas_eval_yfekrdqv/score_person.txt
+2026-12-04 12:38:21 | [EPOCH 93] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 12:49:35 | [EPOCH 94] TRAIN LOSSES: cls=0.000288 | adv=0.086813 | self=0.001440 | total=0.088541
+2026-12-04 12:51:10 | [EPOCH 94][test][Frame ] ACC=0.8463 HTER=0.1379 AUC=0.9383 ERR=0.1379 TPR=0.8926
+2026-12-04 12:51:10 | [EPOCH 94][test][Person] ACC=0.9183 HTER=0.1056 AUC=0.9549 ERR=0.1056 TPR=0.8467
+2026-12-04 12:51:10 |   scores: /tmp/ragfas_eval_emg2x0jg/score.txt
+2026-12-04 12:51:10 |   person: /tmp/ragfas_eval_emg2x0jg/score_person.txt
+2026-12-04 12:51:10 | [EPOCH 94] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 13:02:26 | [EPOCH 95] TRAIN LOSSES: cls=0.000503 | adv=0.086738 | self=0.001406 | total=0.088647
+2026-12-04 13:04:01 | [EPOCH 95][test][Frame ] ACC=0.8345 HTER=0.1698 AUC=0.9138 ERR=0.1698 TPR=0.8219
+2026-12-04 13:04:01 | [EPOCH 95][test][Person] ACC=0.8600 HTER=0.1489 AUC=0.9221 ERR=0.1489 TPR=0.8333
+2026-12-04 13:04:01 |   scores: /tmp/ragfas_eval_d6uwe7dy/score.txt
+2026-12-04 13:04:01 |   person: /tmp/ragfas_eval_d6uwe7dy/score_person.txt
+2026-12-04 13:04:01 | [EPOCH 95] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 13:15:30 | [EPOCH 96] TRAIN LOSSES: cls=0.000246 | adv=0.086761 | self=0.000896 | total=0.087904
+2026-12-04 13:17:06 | [EPOCH 96][test][Frame ] ACC=0.9024 HTER=0.1287 AUC=0.9457 ERR=0.1287 TPR=0.8111
+2026-12-04 13:17:06 | [EPOCH 96][test][Person] ACC=0.9250 HTER=0.0967 AUC=0.9590 ERR=0.0967 TPR=0.8600
+2026-12-04 13:17:06 |   scores: /tmp/ragfas_eval_p5b544mc/score.txt
+2026-12-04 13:17:06 |   person: /tmp/ragfas_eval_p5b544mc/score_person.txt
+2026-12-04 13:17:06 | [EPOCH 96] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 13:28:26 | [EPOCH 97] TRAIN LOSSES: cls=0.000059 | adv=0.087336 | self=0.001213 | total=0.088609
+2026-12-04 13:30:01 | [EPOCH 97][test][Frame ] ACC=0.9155 HTER=0.1207 AUC=0.9430 ERR=0.1207 TPR=0.8091
+2026-12-04 13:30:01 | [EPOCH 97][test][Person] ACC=0.9333 HTER=0.0911 AUC=0.9626 ERR=0.0911 TPR=0.8600
+2026-12-04 13:30:01 |   scores: /tmp/ragfas_eval_jpg1zi6l/score.txt
+2026-12-04 13:30:01 |   person: /tmp/ragfas_eval_jpg1zi6l/score_person.txt
+2026-12-04 13:30:01 | [EPOCH 97] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 13:41:29 | [EPOCH 98] TRAIN LOSSES: cls=0.000542 | adv=0.086667 | self=0.001310 | total=0.088520
+2026-12-04 13:43:05 | [EPOCH 98][test][Frame ] ACC=0.9101 HTER=0.1002 AUC=0.9533 ERR=0.1002 TPR=0.8799
+2026-12-04 13:43:05 | [EPOCH 98][test][Person] ACC=0.9417 HTER=0.0700 AUC=0.9670 ERR=0.0700 TPR=0.9067
+2026-12-04 13:43:05 |   scores: /tmp/ragfas_eval_3bw4ao6m/score.txt
+2026-12-04 13:43:05 |   person: /tmp/ragfas_eval_3bw4ao6m/score_person.txt
+2026-12-04 13:43:05 | [EPOCH 98] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 13:54:23 | [EPOCH 99] TRAIN LOSSES: cls=0.000183 | adv=0.087021 | self=0.000714 | total=0.087917
+2026-12-04 13:55:58 | [EPOCH 99][test][Frame ] ACC=0.9003 HTER=0.0882 AUC=0.9568 ERR=0.0882 TPR=0.9339
+2026-12-04 13:55:58 | [EPOCH 99][test][Person] ACC=0.9317 HTER=0.0633 AUC=0.9649 ERR=0.0633 TPR=0.9467
+2026-12-04 13:55:58 |   scores: /tmp/ragfas_eval_v6udd5qm/score.txt
+2026-12-04 13:55:58 |   person: /tmp/ragfas_eval_v6udd5qm/score_person.txt
+2026-12-04 13:55:58 | [EPOCH 99] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 14:07:15 | [EPOCH 100] TRAIN LOSSES: cls=0.000563 | adv=0.086834 | self=0.001208 | total=0.088606
+2026-12-04 14:08:50 | [EPOCH 100][test][Frame ] ACC=0.9267 HTER=0.0768 AUC=0.9638 ERR=0.0768 TPR=0.9163
+2026-12-04 14:08:50 | [EPOCH 100][test][Person] ACC=0.9533 HTER=0.0511 AUC=0.9741 ERR=0.0511 TPR=0.9400
+2026-12-04 14:08:50 |   scores: /tmp/ragfas_eval_7ny94l4x/score.txt
+2026-12-04 14:08:50 |   person: /tmp/ragfas_eval_7ny94l4x/score_person.txt
+2026-12-04 14:08:50 | [EPOCH 100] done. lr=1.00e-04 | best person_auc=0.9898
+2026-12-04 14:08:50 | Training finished. best person_auc=0.9898

@@ -1,0 +1,7 @@
+2026-12-06 01:32:58 launch: --run cls_s1378:1378:mesh:train.w_adv=0,train.w_self=0,model.dropnode.enable_prob=0 --run knn_s1378:1378:knn: --run nograph_s1378:1378:none: --run single_s1378:1378:mesh:single=1
+knn graph: k=9, 5192 directed edges (mesh 5112)
+  self.encoder = TransformerEncoder(encoder_layer, num_layers=num_layers)
+  self.encoder = TransformerEncoder(encoder_layer, num_layers=num_layers)
+4 runs: cls_s1378(ep 0), knn_s1378(ep 0), nograph_s1378(ep 0), single_s1378(ep 0)
+    iter 500/2374  115 ms/iter (all runs)  epoch ETA 3.6 min
+2026-12-06 01:34:58 launched
