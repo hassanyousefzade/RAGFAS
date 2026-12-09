@@ -1,4 +1,4 @@
-"""Train several RAGFAS runs in one process on in-memory uint8 features (see rf_fast.py).
+"""Train several RAGFAS runs in one process (see rf_model.py).
 
   python rf_train.py --feats /content/feats --out /content/drive/MyDrive/RAGFAS_raw/colab_runs \
       --lm-dir /content/pkg --epochs 50 \
@@ -12,7 +12,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import rf_fast as R  # noqa: E402
+import rf_model as R  # noqa: E402
 
 COLS = ['epoch', 'train_total', 'train_cls', 'train_adv', 'train_self', 'lr', 'test_frame_acc',
         'test_frame_hter', 'test_frame_auc', 'test_person_acc', 'test_person_hter', 'test_person_auc',

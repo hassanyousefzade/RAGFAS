@@ -1,6 +1,6 @@
 #!/bin/bash
-# OM->C, node vs global discriminator, 50 epochs, cosine LR (1e-4 -> 1e-6), 2 new seeds. Everything else = T3_full_node / T3_global.
-# Usage: nohup ./run_cosine.sh > rebuttal_runs_cosine.out 2>&1 &
+# OM->C, node vs global discriminator, 50 epochs, seeds 42 and 2024.
+# Usage: nohup ./run_seeds.sh > run_seeds.out 2>&1 &
 cd ~/ragfas_rerun
 PY=~/anaconda3/envs/airwayatlas/bin/python
 SLOTS=${SLOTS:-2}
@@ -25,4 +25,4 @@ for j in "${jobs_list[@]}"; do
   sleep 60
 done
 wait
-echo "$(date '+%F %T') COSINE ALL DONE" >> rebuttal_runs/queue.log
+echo "$(date '+%F %T') ALL DONE" >> rebuttal_runs/queue.log

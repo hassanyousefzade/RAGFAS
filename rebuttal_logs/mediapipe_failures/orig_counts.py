@@ -1,7 +1,7 @@
-"""Count frames lost to landmark detection in the ORIGINAL preprocessing used for the paper.
+"""Count frames lost to landmark detection in the preprocessing used for all reported results.
 
 Sampled frames = frames taken (every 5th) by the same preprocessing, per dataset and label (mp_miss_all.csv).
-Used frames    = cropped_*.jpg.pt files left in the original preprocessed folders; frames whose
+Used frames    = cropped_*.jpg.pt files left in the preprocessed folders; frames whose
                  alignment or cropping failed were deleted there.
 Lost frames    = sampled - used. A video is lost if its folder has no used frame left.
 Writes orig_counts.csv (used frames per video folder) and prints a per-dataset summary.

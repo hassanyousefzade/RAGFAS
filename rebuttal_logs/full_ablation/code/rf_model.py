@@ -1,9 +1,6 @@
-"""Fast RAGFAS training for Colab: same model code (ragfas package), same losses/metrics,
-but (1) node features live in memory as uint8 (no per-frame .pt loading), (2) the fixed
-468-node topology is applied as a dense 468x468 propagation matrix instead of PyG scatter
-(ChebConv/SAGEConv maths unchanged, weights/state_dict unchanged), (3) several runs share one
-process and one copy of the data.  Graph variants: mesh (paper), knn (fixed spatial k-NN with
-the same number of edges), none (no edges: every node processed on its own).
+"""RAGFAS training and evaluation for the full-ablation runs: same model code (ragfas package),
+same losses and metrics. Graph variants: mesh (paper), knn (fixed spatial k-NN),
+none (no edges: every node processed on its own).
 """
 from __future__ import annotations
 
