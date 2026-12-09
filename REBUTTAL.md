@@ -148,9 +148,9 @@ Comparison with Table 1 (same GPU, batch 1): RAGFAS (≈100 FPS) is faster than 
 
 RAGFAS has the lower HTER on three of the four protocols; DSCM-FAS is better on OCM→I and on the average. DSCM-FAS will be added to Table 1 and the best-HTER claim restricted accordingly.
 
-**Landmark-detection failures.** We re-ran the exact preprocessing (every 5th frame, MediaPipe FaceMesh for alignment and then for cropping; a frame is skipped if either finds no face) on every video of the four datasets. Script: [`mp_miss.py`](rebuttal_logs/mediapipe_failures/mp_miss.py); per-video results: [`mp_miss_all.csv`](rebuttal_logs/mediapipe_failures/mp_miss_all.csv).
+**Landmark-detection failures.** Landmark detection (MediaPipe FaceMesh, same preprocessing as in the paper, every 5th frame) fails on only 0.002% of OULU-NPU, 0.62% of CASIA-FASD, 0.02% of Replay-Attack, and no MSU-MFSD frames. Overall, **only 0.06% of all sampled frames are lost (152 of 236,401)**, a negligible fraction, and **no video is lost**.
 
-| Dataset | Videos | Sampled frames | Missed (live / spoof) | Missed (%) | Videos with no frame left |
+| Dataset | Videos | Sampled frames | Missed frames (live / spoof) | Missed frames (%) | Lost videos |
 |---|---|---|---|---|---|
 | OULU-NPU (O) | 4950 | 136,337 | 3 (0 / 3) | 0.002 | 0 |
 | CASIA-FASD (C) | 600 | 22,434 | 138 (45 / 93) | 0.62 | 0 |
@@ -158,6 +158,6 @@ RAGFAS has the lower HTER on three of the four protocols; DSCM-FAS is better on 
 | Replay-Attack (I) | 1200 | 62,000 | 11 (0 / 11) | 0.02 | 0 |
 | **All** | **7030** | **236,401** | **152 (45 / 107)** | **0.06** | **0** |
 
-137 of the 138 CASIA misses are the first frame of a video (frame 0).
+**Handling.** Since every video keeps frames with landmarks, a frame without landmarks is simply skipped and its video is evaluated from the remaining frames (video score = mean of frame scores), so every test video is still evaluated.
 
-**Handling.** Only 0.06% of all sampled frames are lost and no video is lost entirely. A frame without landmarks is skipped, and its video is scored from the remaining frames (video score = mean of frame scores), so every test video is still evaluated.
+Script: [`mp_miss.py`](rebuttal_logs/mediapipe_failures/mp_miss.py); per-video results: [`mp_miss_all.csv`](rebuttal_logs/mediapipe_failures/mp_miss_all.csv).
