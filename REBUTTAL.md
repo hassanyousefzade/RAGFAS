@@ -148,16 +148,16 @@ Comparison with Table 1 (same GPU, batch 1): RAGFAS (≈100 FPS) is faster than 
 
 RAGFAS has the lower HTER on three of the four protocols; DSCM-FAS is better on OCM→I and on the average. DSCM-FAS will be added to Table 1 and the best-HTER claim restricted accordingly.
 
-**Landmark-detection failures.** Landmark detection (MediaPipe FaceMesh, same preprocessing as in the paper, every 5th frame) fails on only 0.002% of OULU-NPU, 0.62% of CASIA-FASD, 0.02% of Replay-Attack, and no MSU-MFSD frames. Overall, **only 0.06% of all sampled frames are lost (152 of 236,401)**, a negligible fraction, and **no video is lost**.
+**Landmark-detection failures.** In the original preprocessing used for all results (MediaPipe FaceMesh, every 5th frame), landmark detection fails on only 0.003% of OULU-NPU, 0.62% of CASIA-FASD, 0.52% of MSU-MFSD, and 0.02% of Replay-Attack frames. Overall, **only 0.10% of all sampled frames are lost (234 of 236,401)**, a negligible fraction, and **no video is lost**.
 
-| Dataset | Videos | Sampled frames | Missed frames (live / spoof) | Missed frames (%) | Lost videos |
+| Dataset | Videos | Sampled frames | Lost frames (live / spoof) | Lost frames (%) | Lost videos |
 |---|---|---|---|---|---|
-| OULU-NPU (O) | 4950 | 136,337 | 3 (0 / 3) | 0.002 | 0 |
+| OULU-NPU (O) | 4950 | 136,337 | 4 (1 / 3) | 0.003 | 0 |
 | CASIA-FASD (C) | 600 | 22,434 | 138 (45 / 93) | 0.62 | 0 |
-| MSU-MFSD (M) | 280 | 15,630 | 0 (0 / 0) | 0 | 0 |
+| MSU-MFSD (M) | 280 | 15,630 | 81 (81 / 0) | 0.52 | 0 |
 | Replay-Attack (I) | 1200 | 62,000 | 11 (0 / 11) | 0.02 | 0 |
-| **All** | **7030** | **236,401** | **152 (45 / 107)** | **0.06** | **0** |
+| **All** | **7030** | **236,401** | **234 (127 / 107)** | **0.10** | **0** |
 
 **Handling.** Since every video keeps frames with landmarks, a frame without landmarks is simply skipped and its video is evaluated from the remaining frames (video score = mean of frame scores), so every test video is still evaluated.
 
-Script: [`mp_miss.py`](rebuttal_logs/mediapipe_failures/mp_miss.py); per-video results: [`mp_miss_all.csv`](rebuttal_logs/mediapipe_failures/mp_miss_all.csv).
+Counted from the original preprocessed frames: [`orig_counts.py`](rebuttal_logs/mediapipe_failures/orig_counts.py) (per-video used frames: [`orig_counts.csv`](rebuttal_logs/mediapipe_failures/orig_counts.csv)); sampled frames per video: [`mp_miss_all.csv`](rebuttal_logs/mediapipe_failures/mp_miss_all.csv) from [`mp_miss.py`](rebuttal_logs/mediapipe_failures/mp_miss.py).

@@ -41,4 +41,4 @@ Training logs (`train_logs/`): `train_4090.txt` (seeds 42 and 2024), `train_4090
 Code (`code/`): `rf_fast.py`, `rf_train.py` (training and evaluation), `rf_extract.py` (patch features), `prep_and_launch.sh` (launch), `grid_agg.py` (3-seed table). Usage: `python grid_agg.py full_ablation_fast_code/run_logs`.
 
 ## `mediapipe_failures/` — landmark-detection failures (Q6)
-`mp_miss.py` re-runs the preprocessing on every video and counts frames where MediaPipe finds no face; `mp_sum.py` summarises; `mp_miss_all.csv` per-video results; `run.log` the console output.
+`orig_counts.py` counts the frames lost in the **original** preprocessing used for all reported results (sampled frames per video vs. frames left in the original preprocessed folders) and gives the Q6 table; `orig_counts.csv` per-video used frames. `mp_miss.py` re-runs the preprocessing to get the sampled frames per video (`mp_miss_all.csv`); `mp_sum.py` summarises; `run.log` the console output.
